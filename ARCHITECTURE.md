@@ -82,6 +82,10 @@ The one-process design keeps deployment and local startup simple. SQLite seriali
 - [OWASP transaction authorization](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html), [password storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) and [prompt injection prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) provide design references, without implying certification.
 - [Gemini function calling](https://ai.google.dev/gemini-api/docs/function-calling) and [generateContent](https://ai.google.dev/api/generate-content) document the optional provider interface.
 
+## Hosted search
+
+The [Space entry point](hosting/space/app.py) mounts a separate Gradio page at `/discover/`. It filters the public catalogue by city, opening status, diet, excluded tags and price. [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) embeds the query and eligible labels in one batch. Cosine similarity ranks up to five labels. The search picks the least expensive eligible offer per label. A weak match can still rank in the top five. These results are suggestions and have no checkout authority. Neither a session bearer nor a cart enters the embedding request. Ordering and remote MCP remain available independently of GPU search quota.
+
 ## Added workflow details
 
 `genie/phrases.py` handles supported Telugu expressions, common misspellings and numeric units. Requests for alternatives and refinements retain relevant limits and serving counts. A user can tighten restrictions on an existing cart with `constrain`. Relaxation requires starting fresh, and the saved profile remains authoritative. Reading an item by ID is separate from adding it.

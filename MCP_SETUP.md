@@ -1,7 +1,7 @@
 # Connect a real MCP client
 
 1. Launch Twiggy Genie. Obtain a fresh token with [the profile request](API_DOCUMENTATION.md). Use an isolated guest for demonstrations.
-2. Use Streamable HTTP at exactly `http://127.0.0.1:8001/mcp`. Send `Authorization: Bearer <token>` on every request, including initialize and tool discovery. Replace the origin with the configured HTTPS origin after deployment.
+2. Use Streamable HTTP at exactly `http://127.0.0.1:8001/mcp`. Send `Authorization: Bearer <token>` on every request, including initialize and tool discovery. For the live demo use `https://nithinpunyamanthula-twiggy-genie-v3.hf.space/mcp` and get the token from `POST https://nithinpunyamanthula-twiggy-genie-v3.hf.space/api/eval/token` on that same host.
 3. Initialize the connection with an MCP SDK and list tools. Read `structuredContent.ok` and `code` as well as `isError`. Unknown argument names and schema errors fail before execution.
 
 For clients that accept JSON server definitions, adapt this template to their secret store. Client support for arbitrary bearer headers varies. The app implements bearer authentication, with no OAuth discovery or registration service.

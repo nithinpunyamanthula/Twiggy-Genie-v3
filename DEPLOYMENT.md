@@ -22,20 +22,31 @@ The local image built and became healthy with Compose. A session and populated c
 | PREVIEW_SECONDS | 300 seconds per approval stage. |
 | SESSION_SECONDS | 604800 seconds. |
 
-## Public hosting
+## Hugging Face Spaces
+
+The [public Space](https://huggingface.co/spaces/nithinpunyamanthula/Twiggy-Genie-v3) runs the [live app](https://nithinpunyamanthula-twiggy-genie-v3.hf.space/) on Gradio 6.34.0, Python 3.12 and [ZeroGPU Free](https://huggingface.co/docs/hub/spaces-zerogpu). It runs one Uvicorn process. The [Space adapter](hosting/space/app.py) reads the platform hostname, adds the Gradio search at `/discover/`, and allows the Space page to frame the app. The commerce and MCP routes use the same code as the Docker image.
+
+To rebuild, commit the reviewed runtime and compiled UI first. Run `python scripts/package_space.py` from the Git checkout. Upload `app.py`, `README.md`, `requirements.txt` and `twiggy.zip` from `runtime/space/` to the Space root. The script takes tracked files from HEAD and embeds that revision in the ZIP comment. No credential, local environment, benchmark cases or database is needed. A GitHub push alone does not change this Space.
+
+The Space has its own dependency file to respect Gradio's MCP extra, which caps Pydantic at 2.12.5. The order simulator uses a temporary private directory. [Free hardware can sleep and storage is temporary](https://huggingface.co/docs/hub/spaces-overview). A restart resets accounts, sessions, invitations and orders. Reload and create a fresh guest if the instance has restarted. Use the Compose volume for durable local history.
+
+### Check the live deployment
+
+Warm the service, then use an environment with the app dependencies and [Inspector prerequisites](MCP_SETUP.md). These commands create synthetic accounts and simulated orders. The hosted integration suite waits for the full delivery lifecycle.
+
+```powershell
+$base = 'https://nithinpunyamanthula-twiggy-genie-v3.hf.space'
+Invoke-RestMethod "$base/health"
+$py = '.\.venv\Scripts\python.exe'
+& $py scripts/smoke.py --base $base
+& $py scripts/inspector_check.py --base $base --output runtime/hosted-inspector.json
+& $py scripts/hosted_checks.py --base $base
+& $py scripts/evaluate.py --base $base --output runtime/hosted-eval.json
+& $py scripts/recovery.py --base $base --eval runtime/hosted-eval.json --output runtime/hosted-recovery.json
+```
+
+## Self-hosting with persistent storage
 
 Use one Docker instance with one Uvicorn worker, persistent storage writable by UID 10001 at `/data` and an HTTPS reverse proxy. Preserve Host, Origin, Authorization, Accept and MCP headers. Allow the streaming responses to flush without proxy buffering. Keep the application at the root, including `/mcp`. Serve UI and APIs on the same origin. No cross-origin browser access is needed. Do not introduce a wildcard CORS policy. Set `PUBLIC_URL` and restart before testing. Use `/health` for readiness, plus an authenticated smoke check for the data path.
 
 Keep the guest token endpoint accessible for evaluation. Do not put interactive proxy login in front of the evaluator. Limit abusive traffic at the edge. Model use can incur charges on a public guest endpoint. Follow [security guidance](SECURITY.md). The documented key-free checks do not require a live Gemini call.
-
-Run the following against the deployed origin.
-
-```powershell
-$base = 'https://your-service.example'
-Invoke-RestMethod "$base/health"
-.\.venv\Scripts\python.exe scripts/smoke.py --base $base
-.\.venv\Scripts\python.exe scripts/inspector_check.py --base $base
-.\.venv\Scripts\python.exe scripts/evaluate.py --base $base --output runtime/hosted-eval.json
-```
-
-Preserve the hosted measurements separately. Check streaming, profile persistence, group access and restart behavior from another device. No publishing command runs during build, startup or verification.

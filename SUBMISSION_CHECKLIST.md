@@ -25,3 +25,11 @@
 [Setup and AI usage](README.md) · [Configuration](.env.example) · [Data model and trade-offs](ARCHITECTURE.md) · [CI](https://github.com/nithinpunyamanthula/Twiggy-Genie-v3/actions)
 
 The recorded checks use public examples and synthetic orders. The organizer runs the hidden evaluation independently.
+
+## Public verification on 22 December 2026
+
+- The repository opened from Chrome Incognito. A fresh guest could use the [public solution](https://nithinpunyamanthula-twiggy-genie-v3.hf.space/) and reach simulated delivery.
+- The [hosted suite](reports/hosted-checks.txt) passed 19 checks, including owner isolation and high-value approval. [Inspector](reports/hosted-inspector.json) and the Python SDK connected over HTTPS.
+- [Strict results](reports/hosted-eval.json) and [separate follow-ups](reports/hosted-recovery.json) record the same six original misses as the local run.
+- The optional search returned five ranked results with and without the peanut filter. The filtered run contained no peanut-tagged dish.
+- [Deployment notes](DEPLOYMENT.md#hugging-face-spaces) describe cold starts, temporary data and how to repeat the checks. Future uptime, the remaining days of commit history and personal walkthrough are outside these checks.

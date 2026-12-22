@@ -1,0 +1,24 @@
+test_account_profile (__main__.Hosted.test_account_profile) ... ok
+test_all_injected_descriptions (__main__.Hosted.test_all_injected_descriptions) ... ok
+test_api_and_filters (__main__.Hosted.test_api_and_filters) ... ok
+test_budget_edits (__main__.Hosted.test_budget_edits) ... ok
+test_chat_context_and_consent (__main__.Hosted.test_chat_context_and_consent) ... ok
+test_closed_menu (__main__.Hosted.test_closed_menu) ... ok
+test_combo_and_reorder (__main__.Hosted.test_combo_and_reorder) ... ok
+test_dairy_allergy_survives_alternative (__main__.Hosted.test_dairy_allergy_survives_alternative) ... ok
+test_followup_and_hinglish (__main__.Hosted.test_followup_and_hinglish) ... ok
+test_full_conversation (__main__.Hosted.test_full_conversation) ... ok
+test_high_value_approval (__main__.Hosted.test_high_value_approval) ... ok
+test_mcp_contract_and_isolation (__main__.Hosted.test_mcp_contract_and_isolation) ... ok
+test_missing_display_handle (__main__.Hosted.test_missing_display_handle) ... ok
+test_new_restriction_rolls_back (__main__.Hosted.test_new_restriction_rolls_back) ... ok
+test_new_token_every_call (__main__.Hosted.test_new_token_every_call) ... ok
+test_stale_group_update (__main__.Hosted.test_stale_group_update) ... ok
+test_streamed_delivery (__main__.Hosted.test_streamed_delivery) ... ok
+test_telugu_order_and_edit (__main__.Hosted.test_telugu_order_and_edit) ... ok
+test_unseen_rain_request (__main__.Hosted.test_unseen_rain_request) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 221.604s
+
+OK

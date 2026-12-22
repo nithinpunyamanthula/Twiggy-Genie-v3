@@ -2,6 +2,10 @@
 
 An AI food-ordering simulator for the India AI Open, Round 2. Tell Genie your diet, ingredient exclusions, delivery window and budget. Review the exact cart before approving. Follow the simulated delivery in chat or Orders.
 
+**[Open the live demo](https://nithinpunyamanthula-twiggy-genie-v3.hf.space/)** · [API docs](https://nithinpunyamanthula-twiggy-genie-v3.hf.space/docs) · [MCP setup](MCP_SETUP.md) · [CI results](https://github.com/nithinpunyamanthula/Twiggy-Genie-v3/actions)
+
+The free [Hugging Face Space](https://huggingface.co/spaces/nithinpunyamanthula/Twiggy-Genie-v3) can sleep after inactivity. Allow time for startup. The local database resets on restart. Use fictional details and a disposable password. All orders are simulated.
+
 ## Setup and test logins
 
 Clone [the public repository](https://github.com/nithinpunyamanthula/Twiggy-Genie-v3) and open its root in a terminal. Use Python 3.12. Run `python launcher.py --no-browser` and open the printed URL. A source checkout installs pinned dependencies from PyPI on first launch. The React build is included. No environment variables are required. See [.env.example](.env.example) for overrides.
@@ -41,11 +45,28 @@ Content-Type: application/json
 {"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}
 ```
 
+Send this request to `https://nithinpunyamanthula-twiggy-genie-v3.hf.space/api/eval/token`. The remote Streamable HTTP endpoint is `https://nithinpunyamanthula-twiggy-genie-v3.hf.space/mcp`.
+
 Each request creates an isolated guest and returns `{"token":"…"}`. Use `Authorization: Bearer <token>` immediately at `/mcp`. See [MCP setup and Inspector](MCP_SETUP.md), [Commerce API examples](API_DOCUMENTATION.md) and [local OpenAPI](http://127.0.0.1:8001/docs).
 
 `search_restaurants` · `get_menu` · `add_to_cart` · `view_cart` · `preview_order` · `place_order` · `track_order` · `cancel_order`
 
-## Reproduce the recorded run
+## Hosted verification · 22 December 2026
+
+[Live source revision](https://github.com/nithinpunyamanthula/Twiggy-Genie-v3/tree/4da9e70c0b87f92aca54bab09c3fcadc7932c619) · [Reproduction steps](DEPLOYMENT.md#hugging-face-spaces)
+
+| Check against the public HTTPS origin | Observed result |
+|---|---|
+| [Strict evaluation](reports/hosted-eval.json) | 34/40 (85%), 0 detected violations, 0 execution errors |
+| Calls, latency and model cost | 147 MCP calls, 3.675 per case. Mean chat time 951.53 ms, p95 1,500.77 ms. External model cost $0. |
+| [Recovery checks](reports/hosted-recovery.json) | 6/6 passed separately. Cases 5, 6, 15, 20, 29 and 34 remain strict misses. |
+| [MCP Inspector](reports/hosted-inspector.json) | 8 typed tools listed, one real cart addition verified through REST |
+| [Integration suite](reports/hosted-checks.txt) | 19/19 including login, per-user isolation, injected menus, double approval and streamed delivery |
+| Chrome Incognito | A guest ordered a ₹286 paneer biryani. The app refused a ₹572 edit against the ₹399 cap. A fresh review led to one simulated order and live delivery updates. |
+
+The ordering agent uses the key-free planner. The separate [semantic menu search](https://nithinpunyamanthula-twiggy-genie-v3.hf.space/discover/) uses MiniLM on ZeroGPU to rank eligible dishes. Its filters are independent of the chat profile. It cannot modify carts or place orders. Its inference time is outside the ordering benchmark.
+
+## Reproduce the local run
 
 Run [VERIFY.bat](VERIFY.bat), or `python launcher.py --verify` from the project root. Verification creates disposable databases and disables the external model.
 
@@ -75,5 +96,5 @@ The strict result includes 17 confirmed orders, 11 expected refusals or alternat
 |---|---|
 | Starting point | The v3 work began with an existing Twiggy Genie v2 project. ChatGPT with Codex inspected the source, catalogue, tests and evaluation results. This repository starts at the v3 import and does not document the authorship or history of v2. |
 | Implementation | Codex generated and edited substantial Python and React code, including approval handling, cart constraints, multi-turn edits, recommendations and UI flows. See the [audit](AUDIT_REPORT.md) for issues found and the corresponding changes. |
-| Verification and release | Codex added regression tests, ran the SDK, Inspector, browser and Docker checks, prepared documentation and assisted with publication. The original 40-case score is reported separately from follow-up attempts. Some exact requests still fail. |
+| Verification and release | Codex added regression tests, ran the SDK, Inspector, browser and Docker checks, prepared documentation and assisted with publication. Codex also implemented the Space entry point and a separate read-only menu search, then checked the deployed service with fresh clients. The original 40-case score is reported separately from follow-up attempts. Some exact requests still fail. |
 | At runtime | The default planner uses rules and templates. Optional Gemini can propose search arguments. The commerce layer checks the actual dishes, totals and confirmation state regardless of planner. |

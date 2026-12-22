@@ -16,7 +16,7 @@ This challenge app simulates purchases. Use synthetic data. The service does not
 
 The preview design follows [OWASP transaction authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html). See the [MCP transport rules](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) and [Gemini function calling](https://ai.google.dev/gemini-api/docs/function-calling). These are design references. No independent certification is claimed.
 
-## Limits before public exposure
+## Public demo limits
 
 - A valid direct REST/MCP client can assert a yes. The server cannot prove that an external assistant displayed a preview. A real purchase would need a trusted human authorization surface.
 - Only listed tags are checked. Cross-contact, missing tags, unsupported restrictions and natural-language mistakes remain possible. Verify the displayed review. Guest restrictions apply to their additions. Existing host dishes are not checked against each guest.
