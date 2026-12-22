@@ -2,7 +2,8 @@ fastapi==0.141.1
 uvicorn==0.52.1
 mcp==1.29.0
 httpx==0.28.1
-pydantic==2.13.4
+# Gradio 6.34.0 installs the MCP extra, which caps Pydantic here.
+pydantic==2.12.5
 python-dotenv==1.2.2
 argon2-cffi==25.1.0
 jsonschema==4.26.0
