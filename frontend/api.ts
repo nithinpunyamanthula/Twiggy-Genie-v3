@@ -67,6 +67,7 @@ export type Trace = {
 export type Reply = {
   kind: string;
   pair_total?: number;
+  browse_action?: { label: string; prompt: string };
   quantity?: number;
   text: string;
   cart?: Cart;

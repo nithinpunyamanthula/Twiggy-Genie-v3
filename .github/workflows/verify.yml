@@ -27,5 +27,6 @@ jobs:
           path: |
             runtime/latest-eval.json
             runtime/recovery.json
+            runtime/availability.json
       - name: Verify evaluation floor
         run: python -c "import json; s=json.load(open('runtime/latest-eval.json', encoding='utf8'))['summary']; assert s['attempts']==40 and s['successes']>=34 and s['violating_scenarios']==0 and s['errors']==0"

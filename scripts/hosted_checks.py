@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 import httpx
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tests.test_availability import MissingStock
 from tests.test_http import System
 from tests.test_journeys import Journeys
 
@@ -21,6 +22,11 @@ class Hosted(unittest.TestCase):
 
     client = System.client
     chat = System.chat
+    test_reduce_party_by_choice = MissingStock.test_reduce_party_by_choice
+    test_missing_venue_hint = MissingStock.test_missing_venue_hint
+    test_browse_course = MissingStock.test_browse_course
+    test_affordable_floor = MissingStock.test_affordable_floor
+    test_explicit_one_after_miss = MissingStock.test_explicit_one_after_miss
     test_api_and_filters = System.test_api_and_filters
     test_mcp_contract_and_isolation = System.test_mcp_contract_and_isolation
     test_all_injected_descriptions = System.test_all_injected_descriptions

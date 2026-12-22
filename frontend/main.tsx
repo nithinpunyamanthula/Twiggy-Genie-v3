@@ -606,6 +606,14 @@ function App() {
                           <p aria-live={current ? "polite" : "off"}>
                             {m.text || (!m.traces.length ? "Thinking…" : "")}
                           </p>
+                          {m.browse_action && current && (
+                            <button
+                              className="outline"
+                              onClick={() => send(m.browse_action!.prompt)}
+                            >
+                              {m.browse_action.label}
+                            </button>
+                          )}
                           {m.dishes?.map((d) => (
                             <DishCard
                               d={d}

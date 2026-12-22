@@ -32,6 +32,26 @@ def choice(rows):
     return (picks + [d for d in rows if d not in picks])[:3]
 
 
+def venue_hint(requested, venues):
+    """Suggest a menu to inspect, never silently reinterpret a restaurant name."""
+
+    def split(name):
+        words = name.casefold().split()
+        suffix = words.pop() if words and words[-1].isdigit() else None
+        return words, suffix
+
+    stem, suffix = split(requested)
+    candidates = []
+    for venue in venues:
+        name, number = split(venue["name"])
+        if stem and name == stem:
+            candidates.append((0, venue))
+        elif suffix and suffix == number:
+            candidates.append((1, venue))
+    if candidates:
+        return min(candidates, key=lambda x: (x[0], -x[1]["rating"], x[1]["id"]))[1]
+
+
 def terms(filters):
     return {
         k: v
@@ -99,6 +119,153 @@ class Turn:
             return say("cleared", "Your cart is empty. What would you like to try?")
         self.state["focus"] = args.get("dish_id") or r["cart"]["items"][-1]["id"]
         return await self.preview()
+
+    async def no_match(self, f, cart, balance, result, swapping):
+        """Separate missing inventory from price constraints. Never make a substitute selection."""
+        city = cart["city"]
+        qty = f.get("quantity", 1)
+        cause = result["code"]
+        if cause == "OK":  # A swap that would put back the same item.
+            cause = "FILTERED"
+        source = next(
+            (k for k in ("restaurant_name", "query", "cuisine") if f.get(k)), None
+        )
+        label = f.get(source, "food")
+        self.state.clear()
+        self.state["waiting"] = terms(f)
+        if qty > 1 and not swapping:
+            self.state["waiting"]["quantity"] = qty
+        if cause == "VENUE_UNAVAILABLE":
+            message = f"I couldn’t find an open restaurant named {label} in {city}."
+        elif cause == "NOT_LISTED":
+            message = f"No open menu in {city} lists {label} for this search."
+        else:
+            message = f"No eligible match for {label} in {city} within ₹{balance:,}."
+        if f.get("allergens"):
+            excluded = ", ".join(f["allergens"]).replace("_", " ")
+            message += f" I excluded dishes tagged with {excluded}."
+
+        # Preserve hard filters while explicitly broadening the requested name or course.
+        # These are read-only MCP searches. No description is returned by the catalogue.
+        options, action, minimum = [], None, None
+        course = bool(f.get("cuisine")) and not f.get("query")
+        if not swapping:
+            base = {
+                k: v
+                for k, v in f.items()
+                if k
+                in (
+                    "min_rating",
+                    "min_spice",
+                    "max_spice",
+                    "min_price",
+                    "max_price",
+                    "nonveg_only",
+                    "veg_only",
+                )
+            }
+            base.update(terms(f))
+            base.update(
+                budget=balance,
+                quantity=qty,
+                sort_by="rating",
+                restaurant_id=cart["items"][0]["restaurant_id"]
+                if cart["items"]
+                else "",
+                limit=20,
+            )
+            words = f.get("query", "").split()
+            if not course and len(words) > 1:
+                related = await self.call("search_restaurants", query=words[0], **base)
+                if not related["ok"]:
+                    return self.fail(related)
+                options = choice(related["dishes"])
+            if not options:
+                broad = await self.call("search_restaurants", **base)
+                if not broad["ok"]:
+                    return self.fail(broad)
+                minimum = broad.get("minimum_unit_price")
+                if not course:
+                    options = choice(broad["dishes"])
+                if cause == "VENUE_UNAVAILABLE":
+                    near = venue_hint(label, broad.get("restaurants", []))
+                    if near:
+                        message += f" A different restaurant, {near['name']} ({near['id']}), has matching dishes."
+                        action = {
+                            "label": f"View {near['name']} menu",
+                            "prompt": f"Show menu {near['id']}",
+                        }
+
+        question = "Which other dish should I check?"
+        if options:
+            explain(options, f, balance)
+            self.state.update(picks=options, filters={**terms(f), "quantity": qty})
+            if qty > 1:
+                question = f"Which alternative would you like for {qty} servings within ₹{balance:,}?"
+            else:
+                question = "Which alternative would you like to review?"
+        elif not swapping and minimum and minimum * qty > balance:
+            fits = balance // minimum
+            if qty > 1:
+                message += f" Even the cheapest eligible alternative costs ₹{minimum * qty:,} for {qty} servings at ₹{minimum:,} each."
+            else:
+                message += (
+                    f" Even the cheapest eligible alternative costs ₹{minimum:,}."
+                )
+            if fits:
+                unit = "serving" if fits == 1 else "servings"
+                question = f"Your ₹{balance:,} cap covers at most {fits} {unit}. Which dish and serving count should I check?"
+                action = {
+                    "label": f"Show options for {fits} {unit}",
+                    "prompt": f"Show other options for {fits} {unit}",
+                }
+            else:
+                question = f"Your limit is ₹{balance:,}. Start a new chat to change the request limit. What else should I check?"
+        elif course:
+            question = f"Which other type of food should I check within ₹{balance:,}?"
+            if minimum and not swapping:
+                action = {
+                    "label": f"Browse other courses within ₹{balance:,}",
+                    "prompt": "Show other options",
+                }
+        elif qty > 1:
+            question = (
+                f"What other dish or serving count should I check within ₹{balance:,}?"
+            )
+        if action:
+            # Preserve filters on the next read-only browse request.
+            self.state["waiting"].update(
+                {
+                    k: v
+                    for k, v in base.items()
+                    if k
+                    in (
+                        "min_rating",
+                        "min_spice",
+                        "max_spice",
+                        "min_price",
+                        "max_price",
+                        "nonveg_only",
+                        "veg_only",
+                    )
+                }
+            )
+        return say(
+            "unavailable",
+            message + " Nothing was added. " + question,
+            code="NO_MATCH",
+            dishes=options,
+            reason=cause,
+            quantity=qty,
+            browse_action=action,
+            availability={
+                "city": city,
+                "field": source,
+                "target": label,
+                "remaining": balance,
+                "alternative_floor": minimum,
+            },
+        )
 
     async def run(self):
         t = self.t
@@ -629,6 +796,11 @@ class Turn:
                     f.setdefault(k, previous[k])
         if self.state.get("waiting") and not swapping:
             prior = self.state["waiting"]
+            if re.search(
+                r"\b(?:(?:add|order|get|for) (?:one|1|ek)\b|(?:one|1|ek) (?:serving|portion|plate)\b)",
+                t,
+            ):
+                f.setdefault("quantity", 1)
             restrictions = combine(
                 Restrictions(**terms(prior)), Restrictions(**terms(f))
             )
@@ -733,87 +905,7 @@ class Turn:
             return self.fail(result)
         rows = [d for d in result["dishes"] if not swapping or d["id"] != target["id"]]
         if not rows:
-            self.state.clear()
-            self.state["waiting"] = terms(f)
-            options = []
-            label = (
-                f.get("restaurant_name") or f.get("query") or f.get("cuisine") or "food"
-            )
-            reason = result["code"]
-            if reason == "VENUE_UNAVAILABLE":
-                msg = (
-                    f"I couldn’t find an open restaurant named {label} in {c['city']}."
-                )
-            elif reason == "NOT_LISTED":
-                msg = f"No open menu in {c['city']} lists {label} for this search."
-            else:
-                msg = (
-                    f"No eligible match for {label} in {c['city']} within ₹{balance:,}."
-                )
-            if active.allergens:
-                msg += (
-                    " I excluded dishes tagged with "
-                    + ", ".join(x.replace("_", " ") for x in active.allergens)
-                    + "."
-                )
-            # Do not substitute a different course automatically. Preserve the serving count.
-            dessert = f.get("cuisine") == "Desserts"
-            if not swapping and not dessert and balance >= qty:
-                base = {
-                    **{
-                        k: v
-                        for k, v in f.items()
-                        if k
-                        in (
-                            "min_rating",
-                            "min_spice",
-                            "max_spice",
-                            "min_price",
-                            "max_price",
-                            "nonveg_only",
-                        )
-                    },
-                    **terms(f),
-                    "budget": balance,
-                    "quantity": qty,
-                    "sort_by": "rating",
-                    "restaurant_id": lines[0]["restaurant_id"] if lines else "",
-                    "limit": 10,
-                }
-                words = f.get("query", "").split()
-                if len(words) > 1:
-                    related = await self.call(
-                        "search_restaurants", query=words[0], **base
-                    )
-                    options = choice(related.get("dishes", []))
-                if not options:
-                    alt = await self.call("search_restaurants", **base)
-                    options = choice(alt.get("dishes", []))
-            if qty > 1:
-                msg += f" Your ₹{balance:,} limit allows ₹{balance // qty:,} each for {qty} servings. Totals above ₹2,000 require two approvals."
-            msg += " Nothing was added."
-            if options:
-                explain(options, f, balance)
-                self.state.update(picks=options, filters={**terms(f), "quantity": qty})
-                question = "Which alternative would you like?"
-                if qty > 1:
-                    question = f"Which alternative would you like for {qty} servings at the per-serving prices below?"
-            elif dessert:
-                question = (
-                    f"Which other type of food should I check within ₹{balance:,}?"
-                )
-            elif qty > 1:
-                question = "What different dish and serving count should I check?"
-            else:
-                question = "Which other dish should I check?"
-            return say(
-                "unavailable",
-                msg + " " + question,
-                code="NO_MATCH",
-                dishes=options,
-                reason=reason,
-                quantity=qty,
-            )
+            return await self.no_match(f, c, balance, result, swapping)
         if not swapping and (refining or model_choice or browse):
             options = choice(rows) if "menu" not in t else rows
             explain(options, f, balance)

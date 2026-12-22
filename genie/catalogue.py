@@ -136,6 +136,7 @@ def search(p, s, menu=False):
     listed = False
     by_venue = []
     all_dishes = []
+    minimum = None
     for rid, r in RESTAURANTS.items():
         if s.restaurant_id and rid != s.restaurant_id.upper():
             continue
@@ -172,16 +173,17 @@ def search(p, s, menu=False):
                 continue
             if s.nonveg_only and d["veg_type"] != "nonveg":
                 continue
-            if (
-                d["price"] < s.min_price
-                or (s.max_price and d["price"] > s.max_price)
-                or d["price"] * s.quantity > rules.budget
-            ):
+            if d["price"] < s.min_price or (s.max_price and d["price"] > s.max_price):
                 continue
             try:
-                rows.append(inspect_dish(p, rules, d, km))
+                candidate = inspect_dish(p, rules, d, km)
             except Problem:
                 continue
+            # A floor is descriptive only. Never return an over-budget offer.
+            if minimum is None or candidate.price < minimum:
+                minimum = candidate.price
+            if candidate.price * s.quantity <= rules.budget:
+                rows.append(candidate)
         if rows or menu:
             rows.sort(key=key)
             by_venue.append(
@@ -203,6 +205,7 @@ def search(p, s, menu=False):
     elif not listed:
         reason = "NOT_LISTED"
     return Results(
+        minimum_unit_price=minimum,
         code="OK" if all_dishes else reason,
         restaurants=by_venue[: s.limit],
         dishes=all_dishes[: s.limit],

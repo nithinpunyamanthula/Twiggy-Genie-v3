@@ -32,7 +32,7 @@ def explain(rows, filters, balance):
     for d in rows:
         cost = qty * d["price"]
         notes = (
-            [f"{qty} × ₹{d['price']} fits ₹{balance:,}"]
+            [f"{qty} × ₹{d['price']} = ₹{cost:,} · ₹{balance - cost:,} left"]
             if qty > 1
             else [f"₹{balance - cost:,} left after one"]
         )

@@ -225,6 +225,8 @@ class Result(BaseModel):
 
 
 class Results(Result):
+    # Price floor for one eligible serving before applying the order budget.
+    minimum_unit_price: Amount | None = None
     restaurants: list[Restaurant] = Field(default_factory=list)
     dishes: list[Dish] = Field(default_factory=list)
 

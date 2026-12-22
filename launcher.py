@@ -124,6 +124,7 @@ def start(args, env):
                     "runtime/latest-eval.json",
                 ],
                 ["scripts/recovery.py", "--base", url],
+                ["scripts/availability_eval.py", "--base", url],
             ):
                 subprocess.run([str(PY), *cmd], env=env, check=True)
             print(
