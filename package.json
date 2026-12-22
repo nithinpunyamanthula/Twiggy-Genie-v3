@@ -1,0 +1,25 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python3 scripts/preview.py",
+    "build": "tsc --noEmit && esbuild frontend/main.tsx --bundle --external:/assets/* --minify --legal-comments=external --outfile=public/app.js",
+    "watch": "esbuild frontend/main.tsx --bundle --external:/assets/* --watch --outfile=public/app.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/manrope": "5.3.2",
+    "lucide-react": "1.94.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2"
+  }
+}

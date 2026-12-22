@@ -1,0 +1,31 @@
+name: Verify Twiggy
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: python launcher.py --verify
+      - run: docker compose config --quiet
+      - run: docker build -t twiggy-ci .
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: key-free-evaluation
+          path: |
+            runtime/latest-eval.json
+            runtime/recovery.json
+      - name: Verify evaluation floor
+        run: python -c "import json; s=json.load(open('runtime/latest-eval.json', encoding='utf8'))['summary']; assert s['attempts']==40 and s['successes']>=34 and s['violating_scenarios']==0 and s['errors']==0"

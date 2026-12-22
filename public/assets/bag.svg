@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 168">
+<defs>
+<linearGradient id="a" x2=".6" y2="1"><stop stop-color="#f2eaff"/><stop offset="1" stop-color="#ceb9ff"/></linearGradient>
+<linearGradient id="b" x2="1" y2=".7"><stop stop-color="#ad8aff"/><stop offset="1" stop-color="#9169ed"/></linearGradient>
+<linearGradient id="c" x2=".3" y2="1"><stop stop-color="#ffd98d"/><stop offset="1" stop-color="#f1a451"/></linearGradient></defs>
+<ellipse cx="111" cy="149" rx="75" ry="7" fill="#ede9fa"/>
+<g transform="rotate(-6 110 85)">
+<path d="M64 58L89 46L171 58L149 72Z" fill="#b298ef"/>
+<path d="M104 61Q99-3 140 23Q151 32 150 57" fill="none" stroke="#8568bc" stroke-width="5"/>
+<g transform="rotate(27 135 46)"><rect x="124" y="1" width="29" height="100" rx="15" fill="url(#c)"/><g fill="none" stroke-linecap="round" stroke="#ffebbb" stroke-width="5"><path d="M126 19l11 5m-11 11 11 5m-11 11 11 5"/></g></g>
+<g fill="#64b784"><path d="M98 81Q57 75 61 46Q43 29 62 29Q62 15 78 25Q92 14 93 35Q100 41 98 81"/><path d="M94 79Q86 21 115 26Q132 49 94 79" fill="#99d586"/></g>
+<path d="M91 69Q79 44 69 35m21 30 15-26" stroke="#3a945e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<circle cx="115" cy="61" r="17" fill="#ff7958"/><path d="M112 49l-11-4 10-1-2-10 7 8 7-3-4 8" fill="#39995f"/>
+<path d="M64 57L149 64L147 151L56 140Z" fill="url(#a)"/><path d="M149 64L171 57L173 138L147 151Z" fill="url(#b)"/>
+<path d="M161 68L161 130L151 145M161 130L170 135" fill="none" stroke="#8460ce" stroke-width="1.8"/>
+<path d="M64 57L149 64L171 57" stroke="#f6f1ff" stroke-width="3" fill="none"/>
+<circle cx="82" cy="73" r="4" fill="#8766d7"/><circle cx="128" cy="76" r="4" fill="#8766d7"/>
+<path d="M82 73C79 117 131 115 128 76" stroke="#7952cf" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M104 108Q108 119 117 122Q105 124 102 135Q100 124 89 120Q101 118 104 108" fill="#fff"/>
+</g>
+<path d="M32 49Q35 61 44 62Q34 65 32 75Q30 65 21 62Q31 60 32 49M180 15Q182 24 190 26Q182 28 180 36Q178 28 170 26Q178 24 180 15" fill="#ffbc4f"/>
+<g fill="#b39af6"><circle cx="39" cy="116" r="3"/><circle cx="154" cy="10" r="2"/><path d="M193 81Q195 89 202 90Q195 92 193 101Q191 92 183 90Q191 89 193 81"/></g>
+</svg>

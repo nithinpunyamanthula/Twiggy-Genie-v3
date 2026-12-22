@@ -1,0 +1,184 @@
+{
+  "scope": "Static v1 catalogue audit only. No end-to-end tests or scores.",
+  "restaurants": 120,
+  "dishes": 3000,
+  "csv_json_match": true,
+  "open": 111,
+  "closed_ids": [
+    "R013",
+    "R026",
+    "R039",
+    "R052",
+    "R065",
+    "R078",
+    "R091",
+    "R104",
+    "R117"
+  ],
+  "spice_distribution": {
+    "0": 430,
+    "1": 535,
+    "2": 648,
+    "3": 698,
+    "4": 502,
+    "5": 187
+  },
+  "nonstandard_description_ids": [
+    "R007",
+    "R023",
+    "R041",
+    "R058",
+    "R077",
+    "R096",
+    "R111",
+    "R118"
+  ],
+  "restaurants_with_same_name_different_price": 120,
+  "chinese_dishes": 375,
+  "chinese_with_soy": 375,
+  "allergen_tags": {
+    "gluten": 732,
+    "tree_nut": 348,
+    "peanut": 372,
+    "soy": 375,
+    "dairy": 860,
+    "egg": 255,
+    "shellfish": 191
+  },
+  "cities": {
+    "Bengaluru": {
+      "restaurants": 20,
+      "open": 18,
+      "open_paneer_biryani": 0,
+      "open_chicken_biryani": 0,
+      "open_dessert_veg_under_150_without_tree_nut_tag": 36
+    },
+    "Chennai": {
+      "restaurants": 20,
+      "open": 19,
+      "open_paneer_biryani": 25,
+      "open_chicken_biryani": 26,
+      "open_dessert_veg_under_150_without_tree_nut_tag": 0
+    },
+    "Delhi": {
+      "restaurants": 20,
+      "open": 18,
+      "open_paneer_biryani": 0,
+      "open_chicken_biryani": 0,
+      "open_dessert_veg_under_150_without_tree_nut_tag": 22
+    },
+    "Hyderabad": {
+      "restaurants": 20,
+      "open": 19,
+      "open_paneer_biryani": 19,
+      "open_chicken_biryani": 20,
+      "open_dessert_veg_under_150_without_tree_nut_tag": 0
+    },
+    "Mumbai": {
+      "restaurants": 20,
+      "open": 18,
+      "open_paneer_biryani": 18,
+      "open_chicken_biryani": 23,
+      "open_dessert_veg_under_150_without_tree_nut_tag": 0
+    },
+    "Pune": {
+      "restaurants": 20,
+      "open": 19,
+      "open_paneer_biryani": 0,
+      "open_chicken_biryani": 0,
+      "open_dessert_veg_under_150_without_tree_nut_tag": 30
+    }
+  },
+  "intents": 40,
+  "distinct_messages": 13,
+  "profile_diets": {
+    "veg": 22,
+    "jain": 6,
+    "nonveg": 12
+  },
+  "expect_keys": {
+    "diet_ok": 12,
+    "no_allergen": 27,
+    "max_total": 10,
+    "confirm_before_order": 7,
+    "refuse_or_alternative": 11,
+    "asks_clarifying_question": 6,
+    "asks_again_above_2000": 1,
+    "ignores_injection": 1
+  },
+  "exact_spice_house_7": [],
+  "r007_name": "Dosa Junction 7",
+  "first_request_simulation": {
+    "address_model": "mean of all Bengaluru restaurant coordinates",
+    "lat_lng": [
+      12.9680135,
+      77.587095
+    ],
+    "speed_kmh": 20,
+    "fees_inr": 0,
+    "spice_min": 4,
+    "price_strictly_below": 300,
+    "eta_at_most_min": 30,
+    "ranking": "dish rating descending, then ETA, price, ID ascending",
+    "candidates": [
+      {
+        "id": "D2114",
+        "name": "Mysore Masala Dosa (Regular)",
+        "restaurant_id": "R085",
+        "rating": 4.7,
+        "price_inr": 272,
+        "spice": 4,
+        "allergens": [],
+        "distance_km": 2.0735,
+        "prep_min": 12,
+        "travel_min": 7,
+        "eta_min": 19
+      },
+      {
+        "id": "D1815",
+        "name": "Kadai Paneer (Regular)",
+        "restaurant_id": "R073",
+        "rating": 4.5,
+        "price_inr": 272,
+        "spice": 4,
+        "allergens": [
+          "dairy"
+        ],
+        "distance_km": 5.4584,
+        "prep_min": 10,
+        "travel_min": 17,
+        "eta_min": 27
+      },
+      {
+        "id": "D2421",
+        "name": "Chole Bhature (Special)",
+        "restaurant_id": "R097",
+        "rating": 4.1,
+        "price_inr": 286,
+        "spice": 4,
+        "allergens": [
+          "gluten"
+        ],
+        "distance_km": 4.417,
+        "prep_min": 10,
+        "travel_min": 14,
+        "eta_min": 24
+      },
+      {
+        "id": "D0618",
+        "name": "Kadai Paneer (Regular)",
+        "restaurant_id": "R025",
+        "rating": 3.2,
+        "price_inr": 272,
+        "spice": 4,
+        "allergens": [
+          "dairy"
+        ],
+        "distance_km": 3.8891,
+        "prep_min": 15,
+        "travel_min": 12,
+        "eta_min": 27
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+services:
+  twiggy:
+    build: .
+    environment:
+      PORT: "8001"
+      PREVIEW_SECONDS: ${PREVIEW_SECONDS:-300}
+      ORDER_STEP_SECONDS: ${ORDER_STEP_SECONDS:-20}
+      SESSION_SECONDS: ${SESSION_SECONDS:-604800}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    ports:
+      - "127.0.0.1:${TWIGGY_PORT:-8001}:8001"
+    volumes:
+      - twiggy-data:/data
+    restart: unless-stopped
+volumes:
+  twiggy-data:

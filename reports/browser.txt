@@ -1,0 +1,6 @@
+PASS registration, logout, login
+PASS saved profile, recommendations, trace, approval, cancellation and history
+PASS separate guest contribution, preview invalidation, revocation, clear
+PASS mobile theme persistence, restaurant selection, filter, add, cart and language settings
+PASS small screen combo and two-item review
+No uncaught page errors. Chromium 159.0.8154.108

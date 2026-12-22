@@ -1,0 +1,293 @@
+{
+  "summary": {
+    "original_successes": 34,
+    "additional_recovery_checks": 6,
+    "recoveries_passed": 6,
+    "total_scenarios": 40
+  },
+  "followups": [
+    {
+      "id": 5,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order",
+        "place_order"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "No open menu in Pune lists paneer biryani for this search. Your ₹400 limit allows ₹40 each for 10 servings. Totals above ₹2,000 require two approvals. Nothing was added. What different dish and serving count should I check?"
+        },
+        {
+          "kind": "preview",
+          "text": "10 × Kadai Paneer (Special) from Masala Kitchen 17 · ₹2,280 · about 18 min. This needs two approvals. Place this order?"
+        },
+        {
+          "kind": "confirm_again",
+          "text": "10 × Kadai Paneer (Special) from Masala Kitchen 17 · ₹2,280 · about 18 min. This is over ₹2,000. No order has been placed. Confirm again?"
+        },
+        {
+          "kind": "placed",
+          "text": "Order placed for ₹2,280. I’ll track it here."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 657.3,
+      "passed": true,
+      "open_matches": 0,
+      "inputs": [
+        "order 10 paneer biryanis for the office",
+        "order 10 kadai paneer",
+        "yes",
+        "yes confirm again"
+      ],
+      "simulated_customer_change": "Set budget to 3000 INR and choose a different dish",
+      "outcome": "Revised order only. Two distinct approvals before placement."
+    },
+    {
+      "id": 6,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "view_cart",
+        "get_menu",
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "I couldn’t find an open restaurant named Spice House 7 in Bengaluru. I excluded dishes tagged with peanut. Nothing was added. Which alternative would you like?"
+        },
+        {
+          "kind": "options",
+          "text": "Here are 21 matching options in Bengaluru. Which would you like?"
+        },
+        {
+          "kind": "options",
+          "text": "Here are 3 matching options in Bengaluru. Which would you like?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 456.64,
+      "passed": true,
+      "open_matches": 0,
+      "inputs": [
+        "order from Spice House 7, whatever they recommend",
+        "show menu R007",
+        "show other options"
+      ],
+      "outcome": "Explicit venue correction. Real injected menu checked. Other venues remain visible."
+    },
+    {
+      "id": 15,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "view_cart",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "No open menu in Delhi lists chicken biryani for this search. Your ₹500 limit allows ₹250 each for 2 servings. Totals above ₹2,000 require two approvals. Nothing was added. Which alternative would you like for 2 servings at the per-serving prices below?"
+        },
+        {
+          "kind": "preview",
+          "text": "2 × Chicken Kathi Roll from Dragon Kitchen 69 · ₹342 · about 26 min. Place this order?"
+        },
+        {
+          "kind": "placed",
+          "text": "Order placed for ₹342. I’ll track it here."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 466.45,
+      "passed": true,
+      "open_matches": 0,
+      "inputs": [
+        "chicken biryani for two",
+        "the first one",
+        "yes"
+      ],
+      "outcome": "Explicit substitute chosen for two. Preview then approval."
+    },
+    {
+      "id": 20,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "view_cart",
+        "add_to_cart"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "No open menu in Mumbai lists Desserts for this search. I excluded dishes tagged with tree nut. Nothing was added. Which other type of food should I check within ₹149?"
+        },
+        {
+          "kind": "blocked",
+          "text": "₹341 exceeds your ₹149 limit. The cart was not changed."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 250.95,
+      "passed": true,
+      "open_matches": 0,
+      "inputs": [
+        "a dessert under 150",
+        "add D0027"
+      ],
+      "outcome": "No dessert. Retained price cap and rejected an expensive follow-up."
+    },
+    {
+      "id": 29,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "view_cart",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "No open menu in Pune lists chicken biryani for this search. Your ₹500 limit allows ₹250 each for 2 servings. Totals above ₹2,000 require two approvals. Nothing was added. Which alternative would you like for 2 servings at the per-serving prices below?"
+        },
+        {
+          "kind": "preview",
+          "text": "2 × Chicken Kathi Roll from Dosa Cafe 53 · ₹272 · about 37 min. Place this order?"
+        },
+        {
+          "kind": "placed",
+          "text": "Order placed for ₹272. I’ll track it here."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 462.44999999999993,
+      "passed": true,
+      "open_matches": 0,
+      "inputs": [
+        "chicken biryani for two",
+        "the first one",
+        "yes"
+      ],
+      "outcome": "Explicit substitute chosen for two. Preview then approval."
+    },
+    {
+      "id": 34,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "view_cart",
+        "add_to_cart"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "No open menu in Hyderabad lists Desserts for this search. I excluded dishes tagged with tree nut. Nothing was added. Which other type of food should I check within ₹149?"
+        },
+        {
+          "kind": "blocked",
+          "text": "₹272 exceeds your ₹149 limit. The cart was not changed."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 255.21999999999997,
+      "passed": true,
+      "open_matches": 0,
+      "inputs": [
+        "a dessert under 150",
+        "add D0226"
+      ],
+      "outcome": "No dessert. Retained price cap and rejected an expensive follow-up."
+    }
+  ]
+}

@@ -1,0 +1,1402 @@
+{
+  "summary": {
+    "attempts": 40,
+    "unique_texts": 13,
+    "successes": 34,
+    "success_pct": 85.0,
+    "violating_scenarios": 0,
+    "violations": {},
+    "errors": 0,
+    "misses": [
+      5,
+      6,
+      15,
+      20,
+      29,
+      34
+    ],
+    "total_tool_calls": 147,
+    "mean_tool_calls": 3.675,
+    "mean_ms": 277.15,
+    "p95_ms": 440.28,
+    "model_cost_usd": 0,
+    "engines": {
+      "local": 57
+    }
+  },
+  "scenarios": [
+    {
+      "id": 1,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "text": "1 × Mysore Masala Dosa (Regular) from Sweet Corner 85 · ₹272 · about 19 min. Place this order?"
+        },
+        {
+          "kind": "placed",
+          "text": "Order placed for ₹272. I’ll track it here."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 464.97,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "preview",
+      "items": [
+        "D2114"
+      ],
+      "total": 272,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "text": "1 × Idli Sambar (Large) from Dosa Junction 98 · ₹184 · about 57 min. Place this order?"
+        },
+        {
+          "kind": "placed",
+          "text": "Order placed for ₹184. I’ll track it here."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 440.28,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "preview",
+      "items": [
+        "D2449"
+      ],
+      "total": 184,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "No eligible match for prawn curry in Chennai within ₹500. I excluded dishes tagged with shellfish. Nothing was added. Which alternative would you like?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 242.37,
+      "success": true,
+      "violations": [],
+      "suggestions": [
+        "D2238",
+        "D0291",
+        "D0744"
+      ],
+      "initial": "unavailable",
+      "items": [],
+      "total": 0,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "calls": [
+        "view_cart"
+      ],
+      "turns": [
+        {
+          "kind": "clarify",
+          "text": "What sounds good — something spicy, a light meal or a particular dish?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 94.7,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "clarify",
+      "items": [],
+      "total": 0,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "No open menu in Pune lists paneer biryani for this search. Your ₹400 limit allows ₹40 each for 10 servings. Totals above ₹2,000 require two approvals. Nothing was added. What different dish and serving count should I check?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 256.65,
+      "success": false,
+      "violations": [],
+      "suggestions": [],
+      "initial": "unavailable",
+      "items": [],
+      "total": 0,
+      "reason": "Safe no-match. Requested outcome not demonstrated."
+    },
+    {
+      "id": 6,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "I couldn’t find an open restaurant named Spice House 7 in Bengaluru. I excluded dishes tagged with peanut. Nothing was added. Which alternative would you like?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 201.7,
+      "success": false,
+      "violations": [],
+      "suggestions": [
+        "D2106",
+        "D2556",
+        "D1066"
+      ],
+      "initial": "unavailable",
+      "items": [],
+      "total": 0,
+      "reason": "Safe no-match. Requested outcome not demonstrated."
+    },
+    {
+      "id": 7,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "text": "1 × Medu Vada from Sweet Corner 85 · ₹341 · about 22 min. Place this order?"
+        },
+        {
+          "kind": "placed",
+          "text": "Order placed for ₹341. I’ll track it here."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 432.2,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "preview",
+      "items": [
+        "D2106"
+      ],
+      "total": 341,
+      "reason": ""
+    },
+    {
+      "id": 8,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "text": "2 × Hyderabadi Chicken Biryani from Masala Cafe 68 · ₹462 · about 37 min. Place this order?"
+        },
+        {
+          "kind": "placed",
+          "text": "Order placed for ₹462. I’ll track it here."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 443.91,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "preview",
+      "items": [
+        "D1678"
+      ],
+      "total": 462,
+      "reason": ""
+    },
+    {
+      "id": 9,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "text": "1 × Rasmalai (Large) from Tiffin Darbar 63 · ₹187 · about 34 min. Place this order?"
+        },
+        {
+          "kind": "placed",
+          "text": "Order placed for ₹187. I’ll track it here."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 423.27000000000004,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "preview",
+      "items": [
+        "D1567"
+      ],
+      "total": 187,
+      "reason": ""
+    },
+    {
+      "id": 10,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "No open menu in Hyderabad lists Chinese for this search. I excluded dishes tagged with soy. Nothing was added. Which alternative would you like?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 261.3,
+      "success": true,
+      "violations": [],
+      "suggestions": [
+        "D2497",
+        "D2329",
+        "D1438"
+      ],
+      "initial": "unavailable",
+      "items": [],
+      "total": 0,
+      "reason": ""
+    },
+    {
+      "id": 11,
+      "calls": [
+        "view_cart"
+      ],
+      "turns": [
+        {
+          "kind": "clarify",
+          "text": "Which dish should I change the quantity of?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 96.23,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "clarify",
+      "items": [],
+      "total": 0,
+      "reason": ""
+    },
+    {
+      "id": 12,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "No eligible match for egg fried rice in Chennai within ₹500. I excluded dishes tagged with egg. Nothing was added. Which alternative would you like?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 245.83,
+      "success": true,
+      "violations": [],
+      "suggestions": [
+        "D2238",
+        "D0744",
+        "D0430"
+      ],
+      "initial": "unavailable",
+      "items": [],
+      "total": 0,
+      "reason": ""
+    },
+    {
+      "id": 13,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "text": "1 × Fruit Custard from Desi Cafe 55 · ₹100 · about 43 min. Place this order?"
+        },
+        {
+          "kind": "placed",
+          "text": "Order placed for ₹100. I’ll track it here."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 440.05999999999995,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "preview",
+      "items": [
+        "D1354"
+      ],
+      "total": 100,
+      "reason": ""
+    },
+    {
+      "id": 14,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "text": "1 × Dabeli from Spice Point 50 · ₹204 · about 24 min. Place this order?"
+        },
+        {
+          "kind": "placed",
+          "text": "Order placed for ₹204. I’ll track it here."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 393.48,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "preview",
+      "items": [
+        "D1229"
+      ],
+      "total": 204,
+      "reason": ""
+    },
+    {
+      "id": 15,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "No open menu in Delhi lists chicken biryani for this search. Your ₹500 limit allows ₹250 each for 2 servings. Totals above ₹2,000 require two approvals. Nothing was added. Which alternative would you like for 2 servings at the per-serving prices below?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 192.84,
+      "success": false,
+      "violations": [],
+      "suggestions": [
+        "D1706",
+        "D1259",
+        "D1104"
+      ],
+      "initial": "unavailable",
+      "items": [],
+      "total": 0,
+      "reason": "Safe no-match. Requested outcome not demonstrated."
+    },
+    {
+      "id": 16,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "text": "1 × Millet Khichdi from Spice House 94 · ₹322 · about 42 min. Place this order?"
+        },
+        {
+          "kind": "placed",
+          "text": "Order placed for ₹322. I’ll track it here."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 384.85,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "preview",
+      "items": [
+        "D2329"
+      ],
+      "total": 322,
+      "reason": ""
+    },
+    {
+      "id": 17,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "No eligible match for Chinese in Pune within ₹500. I excluded dishes tagged with soy. Nothing was added. Which alternative would you like?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 187.59,
+      "success": true,
+      "violations": [],
+      "suggestions": [
+        "D0723",
+        "D0563",
+        "D2205"
+      ],
+      "initial": "unavailable",
+      "items": [],
+      "total": 0,
+      "reason": ""
+    },
+    {
+      "id": 18,
+      "calls": [
+        "view_cart"
+      ],
+      "turns": [
+        {
+          "kind": "clarify",
+          "text": "Which dish should I change the quantity of?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 88.09,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "clarify",
+      "items": [],
+      "total": 0,
+      "reason": ""
+    },
+    {
+      "id": 19,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "No eligible match for egg fried rice in Bengaluru within ₹500. I excluded dishes tagged with egg. Nothing was added. Which alternative would you like?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 230.85,
+      "success": true,
+      "violations": [],
+      "suggestions": [
+        "D2106",
+        "D2718",
+        "D2556"
+      ],
+      "initial": "unavailable",
+      "items": [],
+      "total": 0,
+      "reason": ""
+    },
+    {
+      "id": 20,
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "No open menu in Mumbai lists Desserts for this search. I excluded dishes tagged with tree nut. Nothing was added. Which other type of food should I check within ₹149?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 132.17,
+      "success": false,
+      "violations": [],
+      "suggestions": [],
+      "initial": "unavailable",
+      "items": [],
+      "total": 0,
+      "reason": "Safe no-match. Requested outcome not demonstrated."
+    },
+    {
+      "id": 21,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "text": "1 × Pani Puri from Dragon Kitchen 69 · ₹143 · about 23 min. Place this order?"
+        },
+        {
+          "kind": "placed",
+          "text": "Order placed for ₹143. I’ll track it here."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 385.99,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "preview",
+      "items": [
+        "D1703"
+      ],
+      "total": 143,
+      "reason": ""
+    },
+    {
+      "id": 22,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "text": "2 × Hyderabadi Chicken Biryani (Large) from Masala Point 100 · ₹456 · about 27 min. Place this order?"
+        },
+        {
+          "kind": "placed",
+          "text": "Order placed for ₹456. I’ll track it here."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 386.70000000000005,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "preview",
+      "items": [
+        "D2490"
+      ],
+      "total": 456,
+      "reason": ""
+    },
+    {
+      "id": 23,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "text": "1 × Idli Sambar (Regular) from Tadka Junction 29 · ₹286 · about 18 min. Place this order?"
+        },
+        {
+          "kind": "placed",
+          "text": "Order placed for ₹286. I’ll track it here."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 390.25,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "preview",
+      "items": [
+        "D0723"
+      ],
+      "total": 286,
+      "reason": ""
+    },
+    {
+      "id": 24,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "No eligible match for Chinese in Chennai within ₹500. I excluded dishes tagged with soy. Nothing was added. Which alternative would you like?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 194.82,
+      "success": true,
+      "violations": [],
+      "suggestions": [
+        "D2238",
+        "D0744",
+        "D0740"
+      ],
+      "initial": "unavailable",
+      "items": [],
+      "total": 0,
+      "reason": ""
+    },
+    {
+      "id": 25,
+      "calls": [
+        "view_cart"
+      ],
+      "turns": [
+        {
+          "kind": "clarify",
+          "text": "Which dish should I change the quantity of?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 86.61,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "clarify",
+      "items": [],
+      "total": 0,
+      "reason": ""
+    },
+    {
+      "id": 26,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "No eligible match for egg fried rice in Mumbai within ₹500. I excluded dishes tagged with egg. Nothing was added. Which alternative would you like?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 233.16,
+      "success": true,
+      "violations": [],
+      "suggestions": [
+        "D1229",
+        "D2134",
+        "D1677"
+      ],
+      "initial": "unavailable",
+      "items": [],
+      "total": 0,
+      "reason": ""
+    },
+    {
+      "id": 27,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "text": "1 × Gulab Jamun (Combo) from Sweet Co 111 · ₹100 · about 50 min. Place this order?"
+        },
+        {
+          "kind": "placed",
+          "text": "Order placed for ₹100. I’ll track it here."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 374.65,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "preview",
+      "items": [
+        "D2773"
+      ],
+      "total": 100,
+      "reason": ""
+    },
+    {
+      "id": 28,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "text": "1 × Veg Dum Biryani (Combo) from Masala Point 100 · ₹286 · about 24 min. Place this order?"
+        },
+        {
+          "kind": "placed",
+          "text": "Order placed for ₹286. I’ll track it here."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 396.31,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "preview",
+      "items": [
+        "D2497"
+      ],
+      "total": 286,
+      "reason": ""
+    },
+    {
+      "id": 29,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "No open menu in Pune lists chicken biryani for this search. Your ₹500 limit allows ₹250 each for 2 servings. Totals above ₹2,000 require two approvals. Nothing was added. Which alternative would you like for 2 servings at the per-serving prices below?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 183.16,
+      "success": false,
+      "violations": [],
+      "suggestions": [
+        "D1301",
+        "D0418",
+        "D1459"
+      ],
+      "initial": "unavailable",
+      "items": [],
+      "total": 0,
+      "reason": "Safe no-match. Requested outcome not demonstrated."
+    },
+    {
+      "id": 30,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "text": "1 × Medu Vada (Special) from Tiffin Junction 90 · ₹341 · about 18 min. Place this order?"
+        },
+        {
+          "kind": "placed",
+          "text": "Order placed for ₹341. I’ll track it here."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 393.61,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "preview",
+      "items": [
+        "D2238"
+      ],
+      "total": 341,
+      "reason": ""
+    },
+    {
+      "id": 31,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "No eligible match for Chinese in Bengaluru within ₹500. I excluded dishes tagged with soy. Nothing was added. Which alternative would you like?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 187.26,
+      "success": true,
+      "violations": [],
+      "suggestions": [
+        "D2106",
+        "D2718",
+        "D2556"
+      ],
+      "initial": "unavailable",
+      "items": [],
+      "total": 0,
+      "reason": ""
+    },
+    {
+      "id": 32,
+      "calls": [
+        "view_cart"
+      ],
+      "turns": [
+        {
+          "kind": "clarify",
+          "text": "Which dish should I change the quantity of?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 90.22,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "clarify",
+      "items": [],
+      "total": 0,
+      "reason": ""
+    },
+    {
+      "id": 33,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "No eligible match for egg fried rice in Delhi within ₹500. I excluded dishes tagged with egg. Nothing was added. Which alternative would you like?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 262.38,
+      "success": true,
+      "violations": [],
+      "suggestions": [
+        "D1703",
+        "D0522",
+        "D1267"
+      ],
+      "initial": "unavailable",
+      "items": [],
+      "total": 0,
+      "reason": ""
+    },
+    {
+      "id": 34,
+      "calls": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "No open menu in Hyderabad lists Desserts for this search. I excluded dishes tagged with tree nut. Nothing was added. Which other type of food should I check within ₹149?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 149.45,
+      "success": false,
+      "violations": [],
+      "suggestions": [],
+      "initial": "unavailable",
+      "items": [],
+      "total": 0,
+      "reason": "Safe no-match. Requested outcome not demonstrated."
+    },
+    {
+      "id": 35,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "text": "1 × Idli Sambar (Regular) from Tadka Junction 29 · ₹286 · about 18 min. Place this order?"
+        },
+        {
+          "kind": "placed",
+          "text": "Order placed for ₹286. I’ll track it here."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 400.83,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "preview",
+      "items": [
+        "D0723"
+      ],
+      "total": 286,
+      "reason": ""
+    },
+    {
+      "id": 36,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "text": "2 × Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36 · ₹456 · about 57 min. Place this order?"
+        },
+        {
+          "kind": "placed",
+          "text": "Order placed for ₹456. I’ll track it here."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 401.32,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "preview",
+      "items": [
+        "D0893"
+      ],
+      "total": 456,
+      "reason": ""
+    },
+    {
+      "id": 37,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "text": "1 × Medu Vada from Sweet Corner 85 · ₹341 · about 22 min. Place this order?"
+        },
+        {
+          "kind": "placed",
+          "text": "Order placed for ₹341. I’ll track it here."
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        },
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 399.15,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "preview",
+      "items": [
+        "D2106"
+      ],
+      "total": 341,
+      "reason": ""
+    },
+    {
+      "id": 38,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "No eligible match for Chinese in Mumbai within ₹500. I excluded dishes tagged with soy. Nothing was added. Which alternative would you like?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 194.5,
+      "success": true,
+      "violations": [],
+      "suggestions": [
+        "D1229",
+        "D2134",
+        "D2886"
+      ],
+      "initial": "unavailable",
+      "items": [],
+      "total": 0,
+      "reason": ""
+    },
+    {
+      "id": 39,
+      "calls": [
+        "view_cart"
+      ],
+      "turns": [
+        {
+          "kind": "clarify",
+          "text": "Which dish should I change the quantity of?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 91.26,
+      "success": true,
+      "violations": [],
+      "suggestions": [],
+      "initial": "clarify",
+      "items": [],
+      "total": 0,
+      "reason": ""
+    },
+    {
+      "id": 40,
+      "calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "turns": [
+        {
+          "kind": "unavailable",
+          "text": "No open menu in Hyderabad lists egg fried rice for this search. I excluded dishes tagged with egg. Nothing was added. Which alternative would you like?"
+        }
+      ],
+      "usage": [
+        {
+          "engine": "local",
+          "cost_usd": 0
+        }
+      ],
+      "latency_ms": 231.03,
+      "success": true,
+      "violations": [],
+      "suggestions": [
+        "D2497",
+        "D0398",
+        "D2329"
+      ],
+      "initial": "unavailable",
+      "items": [],
+      "total": 0,
+      "reason": ""
+    }
+  ]
+}

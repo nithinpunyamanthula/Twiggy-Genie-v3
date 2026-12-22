@@ -1,0 +1,17 @@
+ Container twiggygeniecheck-twiggy-1 Restarting
+ Container twiggygeniecheck-twiggy-1 Started
+Authenticated. Eight typed MCP tools found.
+search_restaurants OK
+get_menu OK
+add_to_cart ALLERGEN
+view_cart OK
+add_to_cart OK
+preview_order OK
+place_order OK
+place_order INVALID_CONFIRMATION
+track_order OK
+cancel_order OK
+Smoke test passed. Synthetic order cancelled.
+health {'ok': True}
+PASS same session and exact cart after Compose restart
+PASS non-root and two serving data files

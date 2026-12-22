@@ -1,0 +1,16 @@
+.git
+.venv
+node_modules
+offline
+.env*
+runtime
+**/__pycache__
+*.sqlite*
+**/*.db
+*.zip
+.ruff_cache
+reports/
+tests/
+scripts/
+data/intents.json
+data/*.csv

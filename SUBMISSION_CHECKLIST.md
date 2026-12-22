@@ -1,0 +1,27 @@
+# Submission checklist
+
+## Completed locally
+
+- [x] Preserve original archive and official records. Keep the strict evaluator and original tests.
+- [x] Run Windows verification, SDK smoke, MCP Inspector discovery and a real tool call.
+- [x] Record strict successes, misses, timings, tool traces and separate recovery outcomes.
+- [x] Rebuild React with TypeScript checks and run Chrome flows at desktop and mobile sizes.
+- [x] Build the Linux image with Compose, test health, verify the non-root runtime, inspect serving data and confirm persistence through a restart.
+- [x] Include deployment configuration, CI workflow, security boundaries, a demo and judge answers.
+
+## Review against the Round 2 brief
+
+| Requirement | Where to verify |
+|---|---|
+| M1 · Authentication and isolated profiles | [Test logins](README.md#setup-and-test-logins) and [HTTP tests](tests/test_http.py) |
+| M2 · Search, cart, lifecycle and cancellation | [API](API_DOCUMENTATION.md) and [commerce implementation](genie/commerce.py) |
+| M3 · Authenticated Streamable HTTP and eight tools | [Token contract](README.md#evaluation-interface), [Inspector](MCP_SETUP.md) and [schemas](genie/protocol.py) |
+| M4 · Multi-turn edits, clarification and review | [Demo](DEMO_SCRIPT.md) and [journeys](tests/test_journeys.py) |
+| M5 · Diet, allergen, budget, confirmation and injection checks | [Security boundaries](SECURITY.md) and [policy tests](tests/test_policy.py) |
+| M6 · At least 25 end-to-end cases and metrics | [All 40 results](EVALUATION_REPORT.md) and [runner](scripts/evaluate.py) |
+| G1–G3 · Trace, order memory and SSE | [Architecture](ARCHITECTURE.md) and [browser checks](reports/browser.txt) |
+| Bonus | Hinglish, time-based suggestions, shared carts and browser-dependent speech input and output. Weather context comes from the user. Microphone hardware remains unverified. |
+
+[Setup and AI usage](README.md) · [Configuration](.env.example) · [Data model and trade-offs](ARCHITECTURE.md) · [CI](https://github.com/nithinpunyamanthula/Twiggy-Genie-v3/actions)
+
+The recorded checks use public examples and synthetic orders. The organizer runs the hidden evaluation independently.
