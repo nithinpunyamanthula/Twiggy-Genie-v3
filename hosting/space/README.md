@@ -1,7 +1,7 @@
 ---
 title: Twiggy Genie v3
 emoji: 🥘
-colorFrom: orange
+colorFrom: yellow
 colorTo: red
 sdk: gradio
 sdk_version: 6.34.0
