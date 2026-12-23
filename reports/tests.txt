@@ -1,3 +1,15 @@
+test_floor_respects_allergy_and_diet (tests.test_availability.Evidence.test_floor_respects_allergy_and_diet) ... ok
+test_known_course_cannot_be_excused (tests.test_availability.Evidence.test_known_course_cannot_be_excused) ... ok
+test_known_venue_cannot_be_excused (tests.test_availability.Evidence.test_known_venue_cannot_be_excused) ... ok
+test_new_inventory_invalidates_evidence (tests.test_availability.Evidence.test_new_inventory_invalidates_evidence) ... ok
+test_present_dish_cannot_qualify_even_above_cap (tests.test_availability.Evidence.test_present_dish_cannot_qualify_even_above_cap) ... ok
+test_unknown_phrase_is_not_a_proof (tests.test_availability.Evidence.test_unknown_phrase_is_not_a_proof) ... ok
+test_venue_hint_uses_only_eligible_names (tests.test_availability.Evidence.test_venue_hint_uses_only_eligible_names) ... ok
+test_affordable_floor (tests.test_availability.MissingStock.test_affordable_floor) ... ok
+test_browse_course (tests.test_availability.MissingStock.test_browse_course) ... ok
+test_explicit_one_after_miss (tests.test_availability.MissingStock.test_explicit_one_after_miss) ... ok
+test_missing_venue_hint (tests.test_availability.MissingStock.test_missing_venue_hint) ... ok
+test_reduce_party_by_choice (tests.test_availability.MissingStock.test_reduce_party_by_choice) ... ok
 test_all_injected_descriptions (tests.test_http.System.test_all_injected_descriptions) ... ok
 test_api_and_filters (tests.test_http.System.test_api_and_filters) ... ok
 test_auth_session (tests.test_http.System.test_auth_session) ... ok
@@ -191,7 +203,7 @@ test_unstructured (tests.test_provider.Provider.test_unstructured) ... ok
 test_validated_intersection (tests.test_provider.Provider.test_validated_intersection) ... ok
 
 ----------------------------------------------------------------------
-Ran 129 tests in 21.190s
+Ran 141 tests in 23.861s
 
 OK
 
@@ -199,7 +211,7 @@ Twiggy Genie  http://127.0.0.1:8001
 MCP endpoint  http://127.0.0.1:8001/mcp
 Press Ctrl+C to stop.
 
-INFO:     Started server process [21864]
+INFO:     Started server process [32604]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
 INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
@@ -298,10 +310,10 @@ Smoke test passed. Synthetic order cancelled.
     29,
     34
   ],
-  "total_tool_calls": 147,
-  "mean_tool_calls": 3.675,
-  "mean_ms": 245.75,
-  "p95_ms": 366.99,
+  "total_tool_calls": 149,
+  "mean_tool_calls": 3.725,
+  "mean_ms": 289.83,
+  "p95_ms": 483.3,
   "model_cost_usd": 0,
   "engines": {
     "local": 57
@@ -314,5 +326,11 @@ Smoke test passed. Synthetic order cancelled.
 29 Explicit substitute chosen for two. Preview then approval.
 34 No dessert. Retained price cap and rejected an expensive follow-up.
 {'original_successes': 34, 'additional_recovery_checks': 6, 'recoveries_passed': 6, 'total_scenarios': 40}
+5 verified absence
+6 verified absence
+15 verified absence
+20 verified absence
+29 verified absence
+34 verified absence
+{'attempts': 40, 'strict_successes': 34, 'verified_unavailable': 6, 'handled': 40, 'unresolved': 0}
 Verification finished. Read runtime/latest-eval.json for misses and measurements.
-Press any key to continue . . .

@@ -51,20 +51,23 @@ Each request creates an isolated guest and returns `{"token":"…"}`. Use `Autho
 
 `search_restaurants` · `get_menu` · `add_to_cart` · `view_cart` · `preview_order` · `place_order` · `track_order` · `cancel_order`
 
-## Hosted verification · 22 December 2026
+## Hosted verification · 23 December 2026
 
-[Live source revision](https://github.com/nithinpunyamanthula/Twiggy-Genie-v3/tree/4da9e70c0b87f92aca54bab09c3fcadc7932c619) · [Reproduction steps](DEPLOYMENT.md#hugging-face-spaces)
+[Live source revision](https://github.com/nithinpunyamanthula/Twiggy-Genie-v3/tree/e4ed1342ac41555677caf8d88f60cc4bf01ed990) · [Space revision](https://huggingface.co/spaces/nithinpunyamanthula/Twiggy-Genie-v3/commit/4fc4fa52d6014cdf21b67046c658f10dabf1c00e) · [Reproduction steps](DEPLOYMENT.md#hugging-face-spaces)
 
 | Check against the public HTTPS origin | Observed result |
 |---|---|
 | [Strict evaluation](reports/hosted-eval.json) | 34/40 (85%), 0 detected violations, 0 execution errors |
-| Calls, latency and model cost | 147 MCP calls, 3.675 per case. Mean chat time 951.53 ms, p95 1,500.77 ms. External model cost $0. |
+| Calls, latency and model cost | 149 MCP calls, 3.725 per case. Mean chat time 2,854.37 ms, p95 11,670.31 ms. External model cost $0. |
+| [Availability audit](reports/hosted-availability.json) | 40/40 accounted for. 34 strict successes and 6 verified absences. Browsing left profiles, carts and orders unchanged. |
 | [Recovery checks](reports/hosted-recovery.json) | 6/6 passed separately. Cases 5, 6, 15, 20, 29 and 34 remain strict misses. |
 | [MCP Inspector](reports/hosted-inspector.json) | 8 typed tools listed, one real cart addition verified through REST |
-| [Integration suite](reports/hosted-checks.txt) | 19/19 including login, per-user isolation, injected menus, double approval and streamed delivery |
-| Chrome Incognito | A guest ordered a ₹286 paneer biryani. The app refused a ₹572 edit against the ₹399 cap. A fresh review led to one simulated order and live delivery updates. |
+| [Integration suite](reports/hosted-checks.txt) | 24/24 including browsing alternatives, login, per-user isolation, injected menus, double approval and streamed delivery |
+| Guest browser | A dessert under ₹150 had no match in Hyderabad. In a fresh chat, seven servings exceeded ₹500. Browsing alternatives left the cart empty. Choosing one produced a two-serving ₹462 preview that was cleared without ordering. |
 
-The ordering agent uses the key-free planner. The separate [semantic menu search](https://nithinpunyamanthula-twiggy-genie-v3.hf.space/discover/) uses MiniLM on ZeroGPU to rank eligible dishes. Its filters are independent of the chat profile. It cannot modify carts or place orders. Its inference time is outside the ordering benchmark.
+The first strict run recorded a connection error on case 38. The table shows the complete rerun with fresh accounts. Timings include network delays. The slowest case took 23 seconds. The Inspector, SDK and integration checks also needed a retry after network timeouts.
+
+The ordering agent uses the key-free planner. The separate [semantic menu search](https://nithinpunyamanthula-twiggy-genie-v3.hf.space/discover/) uses MiniLM on ZeroGPU to rank eligible dishes. Its filters are independent of the chat profile. It cannot modify carts or place orders. Its inference time is outside the ordering benchmark. Both browser searches worked after two API attempts timed out waiting for a free GPU. [Search results and limitations](SUBMISSION_CHECKLIST.md) cover both runs.
 
 ## Reproduce the local run
 
@@ -72,15 +75,16 @@ Run [VERIFY.bat](VERIFY.bat), or `python launcher.py --verify` from the project 
 
 | Measurement | Windows, Python 3.12.8, local planner |
 |---|---:|
-| [Automated tests](reports/tests.txt) | 129/129 |
+| [Automated tests](reports/tests.txt) | 141/141 |
 | SDK smoke and [Inspector schemas](reports/inspector.json) | 8/8 tools |
 | [Strict original scenarios](reports/eval.json) | 34/40 (85%) |
+| [Catalogue and response audit](reports/availability.json) | 34 strict successes + 6 verified absences, 0 unresolved |
 | [Separate recovery checks](reports/recovery.json) | 6/6 |
 | Detected violating scenarios / execution errors | 0 / 0 |
-| Mean MCP calls / mean chat time / p95 | 3.675 / 245.75 ms / 366.99 ms |
+| Mean MCP calls / mean chat time / p95 | 3.725 / 289.83 ms / 483.30 ms |
 | External model usage and charges | 0 tokens, $0 |
 
-The strict result includes 17 confirmed orders, 11 expected refusals or alternatives and six clarifications. The remaining six have no exact inventory. The [evaluation report](EVALUATION_REPORT.md) explains each miss, including the missing restaurant, and the [audit](AUDIT_REPORT.md) maps the rubric to tests.
+The strict result includes 17 confirmed orders, 11 expected refusals or alternatives and six clarifications. The six other requests have no exact match in the catalogue. Genie explains what is missing and may offer a different menu, course or affordable serving count. Browsing leaves the cart unchanged. The separate audit covers all 40 cases, including the six strict misses. The [evaluation report](EVALUATION_REPORT.md) explains each miss, including the missing restaurant, and the [audit](AUDIT_REPORT.md) maps the rubric to tests.
 
 ## Develop and deploy
 
@@ -96,5 +100,5 @@ The strict result includes 17 confirmed orders, 11 expected refusals or alternat
 |---|---|
 | Starting point | The v3 work began with an existing Twiggy Genie v2 project. ChatGPT with Codex inspected the source, catalogue, tests and evaluation results. This repository starts at the v3 import and does not document the authorship or history of v2. |
 | Implementation | Codex generated and edited substantial Python and React code, including approval handling, cart constraints, multi-turn edits, recommendations and UI flows. See the [audit](AUDIT_REPORT.md) for issues found and the corresponding changes. |
-| Verification and release | Codex added regression tests, ran the SDK, Inspector, browser and Docker checks, prepared documentation and assisted with publication. Codex also implemented the Space entry point and a separate read-only menu search, then checked the deployed service with fresh clients. The original 40-case score is reported separately from follow-up attempts. Some exact requests still fail. |
+| Verification and release | Codex added regression tests, ran the SDK, Inspector, browser and Docker checks, prepared documentation and assisted with publication. Codex also implemented the Space entry point and a separate read-only menu search, then checked the deployed service with fresh clients. Codex added a separate catalogue audit and tests for browsing alternatives. The original 40-case result still includes six misses. |
 | At runtime | The default planner uses rules and templates. Optional Gemini can propose search arguments. The commerce layer checks the actual dishes, totals and confirmation state regardless of planner. |

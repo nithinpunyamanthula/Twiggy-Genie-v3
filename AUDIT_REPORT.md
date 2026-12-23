@@ -24,7 +24,7 @@ The official SDK, in-process catalogue index, Argon2id, digested sessions, seria
 
 ## Verification matrix after changes
 
-The [Windows log](reports/tests.txt) records 129 tests passing. Existing test files remain intact. The entries below identify representative independent checks.
+The [Windows log](reports/tests.txt) records 141 tests passing. Existing test files remain intact. The entries below identify representative independent checks.
 
 | Requirement | Implementation | Evidence |
 |---|---|---|
@@ -42,7 +42,7 @@ The [Windows log](reports/tests.txt) records 129 tests passing. Existing test fi
 | M5 preview ownership, expiry, edits and replay | `genie/commerce.py` and `genie/db.py` | `test_approval_expires`, `test_approval_cannot_survive_edit_or_swap`, `test_price_and_closure_rechecked`, `test_stale_group_update`, SDK replay |
 | M5 threshold and duplicate protection | `genie/commerce.py` | `test_approval_threshold_and_rotation` covers exactly ₹2,000 and above, `test_double_approval_stale_handle`, `test_concurrent_real_checkout` and `test_double_submit_is_atomic` |
 | M5 prevent model authorization | `genie/language.py`, `genie/agent.py` | `test_privileged_tool_is_not_exposed`, `test_mixed_actions` and `test_validated_intersection` |
-| M6 all supplied intents, timings, cost, failures and traces | `scripts/evaluate.py`, `scripts/recovery.py`, `scripts/inventory.py` | [34/40 strict](reports/eval.json), [6/6 follow-up](reports/recovery.json), [all-category evidence](reports/inventory.json) |
+| M6 all supplied intents, timings, cost, failures and traces | `scripts/evaluate.py`, `scripts/recovery.py`, `scripts/inventory.py`, `scripts/availability_eval.py` | [34/40 strict](reports/eval.json), [6/6 follow-up](reports/recovery.json), [all-category evidence](reports/inventory.json), [6 verified absences](reports/availability.json) |
 | Engineering, distribution and UX | `Dockerfile`, `compose.yaml`, `.github/workflows/verify.yml`, `launcher.py`, `frontend/` | Windows VERIFY.bat, npm build, Chrome checks, healthy Compose, restart and smoke. Remote CI, HTTPS and microphone hardware remain unverified. |
 
 ## Remaining risk

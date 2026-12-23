@@ -12,7 +12,7 @@ For clients that accept JSON server definitions, adapt this template to their se
 
 | Tool | Inputs and semantics |
 |---|---|
-| search_restaurants | Optional query, cuisine, city, restaurant_name, restaurant_id, dish_id, diet, veg_only, nonveg_only, allergens, min_price, max_price, min_rating (venue), min_spice, max_spice, max_eta or max_eta_minutes, budget, quantity, sort_by and limit. Returns matching venues and dishes. |
+| search_restaurants | Optional query, cuisine, city, restaurant_name, restaurant_id, dish_id, diet, veg_only, nonveg_only, allergens, min_price, max_price, min_rating (venue), min_spice, max_spice, max_eta or max_eta_minutes, budget, quantity, sort_by and limit. Returns matching venues and dishes. The optional `minimum_unit_price` shows the lowest price after eligibility filters and before the quantity × price budget check. An unaffordable candidate never appears in the returned dish list. |
 | get_menu | Required restaurant_id. Supports query, dietary and allergen filters, price, venue rating, spice, max_eta, quantity, budget and sort_by. |
 | add_to_cart | See [edits](API_DOCUMENTATION.md). Include request constraints on mutation and send expected_version when possible. Additional items are atomic. |
 | view_cart | No arguments. Read actual totals, limits and version. |

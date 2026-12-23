@@ -46,6 +46,8 @@ The browser stores its bearer in session storage. The API accepts Authorization 
 4. A cart holds one venue, at most 50 servings per dish and no hidden fees. Compute all totals in integer rupees. “Under ₹300” becomes a ₹299 cap. “Within ₹300” allows ₹300. The effective budget, ETA, diet and exclusions passed on add persist for later edits until the cart is cleared. Spice guides the selection and can be revised by a follow-up. Updating a profile while a cart exists requires explicit clearing.
 5. Known constraints that cannot be represented, such as vegan or halal certification, prompt a clarification. This is tag filtering over a synthetic dataset. Missing tags and kitchen cross-contact are not verifiable.
 
+When a search has no eligible result, `genie/agent.py` uses read-only tools to check related dishes and the lowest eligible price. A party that exceeds the budget can see how many servings fit. A missing restaurant may lead to an offer to view a different menu. A missing course requires a choice before switching categories. The response includes `availability` and an optional `browse_action`. The client renders that action as a new chat request. Selection and approval remain separate steps.
+
 ## Checkout protocol
 
 ```mermaid

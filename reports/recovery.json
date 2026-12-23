@@ -23,7 +23,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No open menu in Pune lists paneer biryani for this search. Your ₹400 limit allows ₹40 each for 10 servings. Totals above ₹2,000 require two approvals. Nothing was added. What different dish and serving count should I check?"
+          "text": "No open menu in Pune lists paneer biryani for this search. Even the cheapest eligible alternative costs ₹920 for 10 servings at ₹92 each. Nothing was added. Your ₹400 cap covers at most 4 servings. Which dish and serving count should I check?"
         },
         {
           "kind": "preview",
@@ -56,7 +56,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 657.3,
+      "latency_ms": 727.22,
       "passed": true,
       "open_matches": 0,
       "inputs": [
@@ -82,7 +82,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "I couldn’t find an open restaurant named Spice House 7 in Bengaluru. I excluded dishes tagged with peanut. Nothing was added. Which alternative would you like?"
+          "text": "I couldn’t find an open restaurant named Spice House 7 in Bengaluru. I excluded dishes tagged with peanut. A different restaurant, Dosa Junction 7 (R007), has matching dishes. Nothing was added. Which alternative would you like to review?"
         },
         {
           "kind": "options",
@@ -107,7 +107,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 456.64,
+      "latency_ms": 488.85,
       "passed": true,
       "open_matches": 0,
       "inputs": [
@@ -131,7 +131,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No open menu in Delhi lists chicken biryani for this search. Your ₹500 limit allows ₹250 each for 2 servings. Totals above ₹2,000 require two approvals. Nothing was added. Which alternative would you like for 2 servings at the per-serving prices below?"
+          "text": "No open menu in Delhi lists chicken biryani for this search. Nothing was added. Which alternative would you like for 2 servings within ₹500?"
         },
         {
           "kind": "preview",
@@ -156,7 +156,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 466.45,
+      "latency_ms": 467.9100000000001,
       "passed": true,
       "open_matches": 0,
       "inputs": [
@@ -170,6 +170,7 @@
       "id": 20,
       "calls": [
         "view_cart",
+        "search_restaurants",
         "search_restaurants",
         "view_cart",
         "add_to_cart"
@@ -194,7 +195,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 250.95,
+      "latency_ms": 320.67,
       "passed": true,
       "open_matches": 0,
       "inputs": [
@@ -217,7 +218,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No open menu in Pune lists chicken biryani for this search. Your ₹500 limit allows ₹250 each for 2 servings. Totals above ₹2,000 require two approvals. Nothing was added. Which alternative would you like for 2 servings at the per-serving prices below?"
+          "text": "No open menu in Pune lists chicken biryani for this search. Nothing was added. Which alternative would you like for 2 servings within ₹500?"
         },
         {
           "kind": "preview",
@@ -242,7 +243,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 462.44999999999993,
+      "latency_ms": 482.38,
       "passed": true,
       "open_matches": 0,
       "inputs": [
@@ -257,13 +258,14 @@
       "calls": [
         "view_cart",
         "search_restaurants",
+        "search_restaurants",
         "view_cart",
         "add_to_cart"
       ],
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No open menu in Hyderabad lists Desserts for this search. I excluded dishes tagged with tree nut. Nothing was added. Which other type of food should I check within ₹149?"
+          "text": "No open menu in Hyderabad lists Desserts for this search. I excluded dishes tagged with tree nut. Even the cheapest eligible alternative costs ₹184. Nothing was added. Your limit is ₹149. Start a new chat to change the request limit. What else should I check?"
         },
         {
           "kind": "blocked",
@@ -280,7 +282,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 255.21999999999997,
+      "latency_ms": 306.84000000000003,
       "passed": true,
       "open_matches": 0,
       "inputs": [

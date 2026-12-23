@@ -4,7 +4,7 @@
 2. Extract the whole ZIP into a writable folder such as `C:\Projects\Twiggy-Genie`. Open the extracted folder containing `START.bat`.
 3. Double-click **START.bat**. Leave its console open. It creates a local environment and starts the API, the MCP server, the simulator and the compiled React app. A GitHub checkout requires internet for the first installation. The separate offline Windows package includes wheels for CPython 3.12 x64. Other supported Python versions, 3.11–3.14, need internet for the first install. Python 3.12 is the tested dependency target.
 4. The browser opens automatically. The normal address is [127.0.0.1:8001](http://127.0.0.1:8001/). If a port is occupied, use the address printed in the console.
-5. Press Ctrl+C in the console to stop. Double-click **VERIFY.bat** to run independent tests, a real MCP client and all 40 samples against a temporary database. Check `runtime/latest-eval.json` and `runtime/recovery.json` separately. The included [evaluation report](EVALUATION_REPORT.md) records the verified results.
+5. Press Ctrl+C in the console to stop. Double-click **VERIFY.bat** to run independent tests, a real MCP client and all 40 samples against a temporary database. Check `runtime/latest-eval.json` for strict outcomes, `runtime/availability.json` for catalogue evidence and `runtime/recovery.json` for separate follow-ups. The included [evaluation report](EVALUATION_REPORT.md) records the verified results.
 
 No card, real order, GPU, external database or model key is needed. Use fictional addresses. The launcher does not publish anything.
 

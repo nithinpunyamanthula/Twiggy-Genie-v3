@@ -15,10 +15,10 @@
       29,
       34
     ],
-    "total_tool_calls": 147,
-    "mean_tool_calls": 3.675,
-    "mean_ms": 245.75,
-    "p95_ms": 366.99,
+    "total_tool_calls": 149,
+    "mean_tool_calls": 3.725,
+    "mean_ms": 289.83,
+    "p95_ms": 483.3,
     "model_cost_usd": 0,
     "engines": {
       "local": 57
@@ -54,7 +54,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 372.73,
+      "latency_ms": 429.17999999999995,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -94,7 +94,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 339.99,
+      "latency_ms": 330.39,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -116,7 +116,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No eligible match for prawn curry in Chennai within ₹500. I excluded dishes tagged with shellfish. Nothing was added. Which alternative would you like?"
+          "text": "No eligible match for prawn curry in Chennai within ₹500. I excluded dishes tagged with shellfish. Nothing was added. Which alternative would you like to review?"
         }
       ],
       "usage": [
@@ -125,7 +125,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 224.3,
+      "latency_ms": 342.59,
       "success": true,
       "violations": [],
       "suggestions": [
@@ -155,7 +155,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 85.89,
+      "latency_ms": 92.67,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -175,7 +175,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No open menu in Pune lists paneer biryani for this search. Your ₹400 limit allows ₹40 each for 10 servings. Totals above ₹2,000 require two approvals. Nothing was added. What different dish and serving count should I check?"
+          "text": "No open menu in Pune lists paneer biryani for this search. Even the cheapest eligible alternative costs ₹920 for 10 servings at ₹92 each. Nothing was added. Your ₹400 cap covers at most 4 servings. Which dish and serving count should I check?"
         }
       ],
       "usage": [
@@ -184,7 +184,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 204.07,
+      "latency_ms": 205.77,
       "success": false,
       "violations": [],
       "suggestions": [],
@@ -203,7 +203,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "I couldn’t find an open restaurant named Spice House 7 in Bengaluru. I excluded dishes tagged with peanut. Nothing was added. Which alternative would you like?"
+          "text": "I couldn’t find an open restaurant named Spice House 7 in Bengaluru. I excluded dishes tagged with peanut. A different restaurant, Dosa Junction 7 (R007), has matching dishes. Nothing was added. Which alternative would you like to review?"
         }
       ],
       "usage": [
@@ -212,7 +212,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 184.04,
+      "latency_ms": 229.01,
       "success": false,
       "violations": [],
       "suggestions": [
@@ -254,7 +254,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 358.31,
+      "latency_ms": 428.15,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -294,7 +294,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 356.47,
+      "latency_ms": 452.24,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -334,7 +334,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 337.23,
+      "latency_ms": 356.98,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -355,7 +355,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No open menu in Hyderabad lists Chinese for this search. I excluded dishes tagged with soy. Nothing was added. Which alternative would you like?"
+          "text": "No open menu in Hyderabad lists Chinese for this search. I excluded dishes tagged with soy. Nothing was added. Which other type of food should I check within ₹500?"
         }
       ],
       "usage": [
@@ -364,14 +364,10 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 178.46,
+      "latency_ms": 192.23,
       "success": true,
       "violations": [],
-      "suggestions": [
-        "D2497",
-        "D2329",
-        "D1438"
-      ],
+      "suggestions": [],
       "initial": "unavailable",
       "items": [],
       "total": 0,
@@ -394,7 +390,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 99.43,
+      "latency_ms": 89.73,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -414,7 +410,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No eligible match for egg fried rice in Chennai within ₹500. I excluded dishes tagged with egg. Nothing was added. Which alternative would you like?"
+          "text": "No eligible match for egg fried rice in Chennai within ₹500. I excluded dishes tagged with egg. Nothing was added. Which alternative would you like to review?"
         }
       ],
       "usage": [
@@ -423,7 +419,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 229.08,
+      "latency_ms": 243.1,
       "success": true,
       "violations": [],
       "suggestions": [
@@ -465,7 +461,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 331.64,
+      "latency_ms": 494.5,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -505,7 +501,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 332.22,
+      "latency_ms": 537.95,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -526,7 +522,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No open menu in Delhi lists chicken biryani for this search. Your ₹500 limit allows ₹250 each for 2 servings. Totals above ₹2,000 require two approvals. Nothing was added. Which alternative would you like for 2 servings at the per-serving prices below?"
+          "text": "No open menu in Delhi lists chicken biryani for this search. Nothing was added. Which alternative would you like for 2 servings within ₹500?"
         }
       ],
       "usage": [
@@ -535,7 +531,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 178.79,
+      "latency_ms": 193.68,
       "success": false,
       "violations": [],
       "suggestions": [
@@ -577,7 +573,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 333.40999999999997,
+      "latency_ms": 369.3,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -598,7 +594,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No eligible match for Chinese in Pune within ₹500. I excluded dishes tagged with soy. Nothing was added. Which alternative would you like?"
+          "text": "No eligible match for Chinese in Pune within ₹500. I excluded dishes tagged with soy. Nothing was added. Which other type of food should I check within ₹500?"
         }
       ],
       "usage": [
@@ -607,14 +603,10 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 185.08,
+      "latency_ms": 223.68,
       "success": true,
       "violations": [],
-      "suggestions": [
-        "D0723",
-        "D0563",
-        "D2205"
-      ],
+      "suggestions": [],
       "initial": "unavailable",
       "items": [],
       "total": 0,
@@ -637,7 +629,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 91.68,
+      "latency_ms": 104.04,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -657,7 +649,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No eligible match for egg fried rice in Bengaluru within ₹500. I excluded dishes tagged with egg. Nothing was added. Which alternative would you like?"
+          "text": "No eligible match for egg fried rice in Bengaluru within ₹500. I excluded dishes tagged with egg. Nothing was added. Which alternative would you like to review?"
         }
       ],
       "usage": [
@@ -666,7 +658,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 221.61,
+      "latency_ms": 260.53,
       "success": true,
       "violations": [],
       "suggestions": [
@@ -683,6 +675,7 @@
       "id": 20,
       "calls": [
         "view_cart",
+        "search_restaurants",
         "search_restaurants"
       ],
       "turns": [
@@ -697,7 +690,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 133.08,
+      "latency_ms": 172.58,
       "success": false,
       "violations": [],
       "suggestions": [],
@@ -735,7 +728,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 353.0,
+      "latency_ms": 333.15,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -775,7 +768,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 325.64,
+      "latency_ms": 324.34000000000003,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -815,7 +808,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 333.55,
+      "latency_ms": 343.85,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -836,7 +829,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No eligible match for Chinese in Chennai within ₹500. I excluded dishes tagged with soy. Nothing was added. Which alternative would you like?"
+          "text": "No eligible match for Chinese in Chennai within ₹500. I excluded dishes tagged with soy. Nothing was added. Which other type of food should I check within ₹500?"
         }
       ],
       "usage": [
@@ -845,14 +838,10 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 180.04,
+      "latency_ms": 186.74,
       "success": true,
       "violations": [],
-      "suggestions": [
-        "D2238",
-        "D0744",
-        "D0740"
-      ],
+      "suggestions": [],
       "initial": "unavailable",
       "items": [],
       "total": 0,
@@ -875,7 +864,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 92.55,
+      "latency_ms": 94.01,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -895,7 +884,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No eligible match for egg fried rice in Mumbai within ₹500. I excluded dishes tagged with egg. Nothing was added. Which alternative would you like?"
+          "text": "No eligible match for egg fried rice in Mumbai within ₹500. I excluded dishes tagged with egg. Nothing was added. Which alternative would you like to review?"
         }
       ],
       "usage": [
@@ -904,7 +893,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 220.52,
+      "latency_ms": 240.49,
       "success": true,
       "violations": [],
       "suggestions": [
@@ -946,7 +935,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 325.18,
+      "latency_ms": 397.89,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -986,7 +975,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 348.5,
+      "latency_ms": 483.3,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1007,7 +996,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No open menu in Pune lists chicken biryani for this search. Your ₹500 limit allows ₹250 each for 2 servings. Totals above ₹2,000 require two approvals. Nothing was added. Which alternative would you like for 2 servings at the per-serving prices below?"
+          "text": "No open menu in Pune lists chicken biryani for this search. Nothing was added. Which alternative would you like for 2 servings within ₹500?"
         }
       ],
       "usage": [
@@ -1016,7 +1005,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 195.28,
+      "latency_ms": 207.09,
       "success": false,
       "violations": [],
       "suggestions": [
@@ -1058,7 +1047,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 366.99,
+      "latency_ms": 356.1,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1079,7 +1068,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No eligible match for Chinese in Bengaluru within ₹500. I excluded dishes tagged with soy. Nothing was added. Which alternative would you like?"
+          "text": "No eligible match for Chinese in Bengaluru within ₹500. I excluded dishes tagged with soy. Nothing was added. Which other type of food should I check within ₹500?"
         }
       ],
       "usage": [
@@ -1088,14 +1077,10 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 194.18,
+      "latency_ms": 223.18,
       "success": true,
       "violations": [],
-      "suggestions": [
-        "D2106",
-        "D2718",
-        "D2556"
-      ],
+      "suggestions": [],
       "initial": "unavailable",
       "items": [],
       "total": 0,
@@ -1118,7 +1103,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 99.69,
+      "latency_ms": 95.19,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1138,7 +1123,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No eligible match for egg fried rice in Delhi within ₹500. I excluded dishes tagged with egg. Nothing was added. Which alternative would you like?"
+          "text": "No eligible match for egg fried rice in Delhi within ₹500. I excluded dishes tagged with egg. Nothing was added. Which alternative would you like to review?"
         }
       ],
       "usage": [
@@ -1147,7 +1132,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 283.94,
+      "latency_ms": 238.26,
       "success": true,
       "violations": [],
       "suggestions": [
@@ -1164,12 +1149,13 @@
       "id": 34,
       "calls": [
         "view_cart",
+        "search_restaurants",
         "search_restaurants"
       ],
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No open menu in Hyderabad lists Desserts for this search. I excluded dishes tagged with tree nut. Nothing was added. Which other type of food should I check within ₹149?"
+          "text": "No open menu in Hyderabad lists Desserts for this search. I excluded dishes tagged with tree nut. Even the cheapest eligible alternative costs ₹184. Nothing was added. Your limit is ₹149. Start a new chat to change the request limit. What else should I check?"
         }
       ],
       "usage": [
@@ -1178,7 +1164,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 142.16,
+      "latency_ms": 215.67,
       "success": false,
       "violations": [],
       "suggestions": [],
@@ -1216,7 +1202,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 401.48,
+      "latency_ms": 358.68,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1256,7 +1242,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 342.47,
+      "latency_ms": 481.56000000000006,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1296,7 +1282,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 336.29,
+      "latency_ms": 482.83000000000004,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1317,7 +1303,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No eligible match for Chinese in Mumbai within ₹500. I excluded dishes tagged with soy. Nothing was added. Which alternative would you like?"
+          "text": "No eligible match for Chinese in Mumbai within ₹500. I excluded dishes tagged with soy. Nothing was added. Which other type of food should I check within ₹500?"
         }
       ],
       "usage": [
@@ -1326,14 +1312,10 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 184.35,
+      "latency_ms": 315.58,
       "success": true,
       "violations": [],
-      "suggestions": [
-        "D1229",
-        "D2134",
-        "D2886"
-      ],
+      "suggestions": [],
       "initial": "unavailable",
       "items": [],
       "total": 0,
@@ -1356,7 +1338,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 99.03,
+      "latency_ms": 143.58,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1376,7 +1358,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No open menu in Hyderabad lists egg fried rice for this search. I excluded dishes tagged with egg. Nothing was added. Which alternative would you like?"
+          "text": "No open menu in Hyderabad lists egg fried rice for this search. I excluded dishes tagged with egg. Nothing was added. Which alternative would you like to review?"
         }
       ],
       "usage": [
@@ -1385,7 +1367,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 227.57,
+      "latency_ms": 323.22,
       "success": true,
       "violations": [],
       "suggestions": [

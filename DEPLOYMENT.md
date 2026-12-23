@@ -42,6 +42,7 @@ $py = '.\.venv\Scripts\python.exe'
 & $py scripts/inspector_check.py --base $base --output runtime/hosted-inspector.json
 & $py scripts/hosted_checks.py --base $base
 & $py scripts/evaluate.py --base $base --output runtime/hosted-eval.json
+& $py scripts/availability_eval.py --base $base --strict runtime/hosted-eval.json --output runtime/hosted-availability.json
 & $py scripts/recovery.py --base $base --eval runtime/hosted-eval.json --output runtime/hosted-recovery.json
 ```
 

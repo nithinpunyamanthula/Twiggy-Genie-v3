@@ -4,6 +4,7 @@
 
 - [x] Preserve original archive and official records. Keep the strict evaluator and original tests.
 - [x] Run Windows verification, SDK smoke, MCP Inspector discovery and a real tool call.
+- [x] Check unavailable requests against the full catalogue and verify that browsing alternatives leaves carts, profiles and orders unchanged.
 - [x] Record strict successes, misses, timings, tool traces and separate recovery outcomes.
 - [x] Rebuild React with TypeScript checks and run Chrome flows at desktop and mobile sizes.
 - [x] Build the Linux image with Compose, test health, verify the non-root runtime, inspect serving data and confirm persistence through a restart.
@@ -26,10 +27,10 @@
 
 The recorded checks use public examples and synthetic orders. The organizer runs the hidden evaluation independently.
 
-## Public verification on 22 December 2026
+## Public verification on 22–23 December 2026
 
-- The repository opened from Chrome Incognito. A fresh guest could use the [public solution](https://nithinpunyamanthula-twiggy-genie-v3.hf.space/) and reach simulated delivery.
-- The [hosted suite](reports/hosted-checks.txt) passed 19 checks, including owner isolation and high-value approval. [Inspector](reports/hosted-inspector.json) and the Python SDK connected over HTTPS.
-- [Strict results](reports/hosted-eval.json) and [separate follow-ups](reports/hosted-recovery.json) record the same six original misses as the local run.
-- The optional search returned five ranked results with and without the peanut filter. The filtered run contained no peanut-tagged dish.
+- The repository opened in Chrome Incognito on 22 December. A fresh guest could use the [public solution](https://nithinpunyamanthula-twiggy-genie-v3.hf.space/) and reach simulated delivery.
+- The [hosted suite](reports/hosted-checks.txt) passed all 24 checks, including browsing alternatives, owner isolation and high-value approval. [Inspector](reports/hosted-inspector.json) and the Python SDK connected over HTTPS.
+- [Strict results](reports/hosted-eval.json) and [separate follow-ups](reports/hosted-recovery.json) record the same six original misses as the local run. The [availability audit](reports/hosted-availability.json) confirmed each missing target and verified read-only behavior.
+- The public search UI returned five results per run on 23 December. For “a warm rice dish”, all five unfiltered Lemon Rice results listed peanut. Excluding peanut returned five Paneer Tikka Salad variants with no peanut tag. These met the filters but were a weak match for rice. Two earlier API calls timed out waiting for a free GPU.
 - [Deployment notes](DEPLOYMENT.md#hugging-face-spaces) describe cold starts, temporary data and how to repeat the checks. Future uptime, the remaining days of commit history and personal walkthrough are outside these checks.

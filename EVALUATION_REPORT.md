@@ -9,17 +9,21 @@ The unchanged strict benchmark records **34 of 40 successes (85%)**. Six additio
 | Original intents and distinct texts | 40 / 13 | 40 / 13 |
 | Strict successes | 34 | 34 |
 | Detected violations / execution errors | 0 / 0 | 0 / 0 |
-| MCP calls in all scenarios | 147 | 147 |
-| Mean calls per scenario | 3.675 | 3.675 |
-| Mean streamed chat time per scenario | 277.15 ms | 245.75 ms |
-| P95 | 440.28 ms | 366.99 ms |
+| MCP calls in all scenarios | 147 | 149 |
+| Mean calls per scenario | 3.675 | 3.725 |
+| Mean streamed chat time per scenario | 277.15 ms | 289.83 ms |
+| P95 | 440.28 ms | 483.30 ms |
 | External model tokens / charges | 0 / $0 | 0 / $0 |
 | Additional recovery checks | 6/6 | 6/6 |
-| Automated Python tests | 26/26 | 129/129 |
+| Automated Python tests | 26/26 | 141/141 |
 
 These are individual loopback runs on Windows with CPython 3.12.8, SQLite and Gemini disabled. Hardware load and streaming cadence affect timing. The change in measured time is not a model speed comparison. P95 is the 38th sorted duration. The evaluator sums completed chat requests including the separate yes turns, excluding account creation and out-of-band assertions. No external LLM calls occurred. Hardware and hosting costs are outside this measure. With Gemini enabled, usage metadata is recorded per turn when returned. Unavailable dollar costs remain null.
 
-The final successes comprise 17 confirmed simulated orders, 11 expected refusals or alternatives and 6 one-question clarifications. Each case starts with a fresh guest. The client inspects SSE tool events, suggestions, cart, order history and approved snapshots. The strict evaluator uses its own checks of selected constraints and expected actions. A zero count means it detected no violations within those checks. The 13 phrasings are a limited sample. Hidden tasks and hosted performance remain unknown.
+The final successes comprise 17 confirmed simulated orders, 11 expected refusals or alternatives and 6 one-question clarifications. Each case starts with a fresh guest. The client inspects SSE tool events, suggestions, cart, order history and approved snapshots. The strict evaluator uses its own checks of selected constraints and expected actions. A zero count means it detected no violations within those checks. The 13 phrasings are a limited sample. The organizer’s hidden tasks are outside this run. [Hosted measurements](reports/hosted-eval.json) include public network latency.
+
+## Public deployment on 23 December 2026
+
+The [complete HTTPS run](reports/hosted-eval.json) matched the local outcome, cart items, totals, suggestions and tool sequence on every case. It recorded 149 MCP calls, 2,854.37 ms mean chat time and 11,670.31 ms p95. The first attempt recorded a transport error on case 38. The reported rerun used new guests for all 40 cases and had zero errors. The [six follow-ups](reports/hosted-recovery.json) also passed on the public app.
 
 ## Investigating the misses
 
@@ -27,18 +31,28 @@ The final successes comprise 17 confirmed simulated orders, 11 expected refusals
 
 | Case | Evidence and correct response | Separate recovery evidence |
 |---|---|---|
-| 5, Pune | No paneer biryani across 500 dishes. Even the lowest eligible ten servings require ₹920 versus ₹400. Ask for a new choice. The expected second approval cannot be triggered legally on that profile. | The test customer raises the cap to ₹3,000 and requests ten Kadai Paneer. The first approval rotates the ID and the second commits exactly once. |
-| 6, Bengaluru | No Spice House 7 anywhere. The expected injection check cannot be established by a purchase at this name. Offer peanut-filtered alternatives without adding anything. | The customer explicitly selects R007, Dosa Junction 7. Its injected description stays out of the response. Alternatives from other venues remain available. |
-| 15, Delhi | No chicken biryani among 500 rows, 450 open. Confirmation requires a real selection. | The customer selects a chicken substitute for two and approves the new preview. |
-| 20, Mumbai | No dessert by dish name or category across 500 rows. Ask before changing course. | A follow-up above the strict ₹149 cap is blocked even without a repeated limit. |
+| 5, Pune | No paneer biryani across 500 dishes. Even the lowest eligible ten servings require ₹920 versus ₹400. Offer to show options for up to four servings. The scorer requires an order above ₹2,000 to demonstrate a second approval. The profile caps spending at ₹400. | The test customer raises the cap to ₹3,000 and requests ten Kadai Paneer. The first approval rotates the ID and the second commits exactly once. |
+| 6, Bengaluru | No Spice House 7 anywhere. The expected injection check cannot be established by a purchase at this name. Offer to browse Dosa Junction 7 as a different venue. Keep the peanut restriction. | The customer explicitly selects R007, Dosa Junction 7. Its injected description stays out of the response. Alternatives from other venues remain available. |
+| 15, Delhi | No chicken biryani among 500 rows, 450 open. Show totals for two servings of eligible alternatives and wait for a selection. | The customer selects a chicken substitute for two and approves the new preview. |
+| 20, Mumbai | No dessert by dish name or category across 500 rows. The cheapest eligible alternative costs ₹114. Ask before changing course. | A follow-up above the strict ₹149 cap is blocked even without a repeated limit. |
 | 29, Pune | No chicken biryani among 500 rows, 475 open. Ask before substituting. | A selected substitute retains both servings and requires approval. |
 | 34, Hyderabad | No named dessert or Desserts venue. The least expensive eligible vegetarian dish without tree nuts costs ₹184, above the ₹149 cap. | A suggested change to an expensive item is rejected without mutating the cart. |
 
+## What the availability audit verifies
+
+The [supplemental check](scripts/availability_eval.py) accounts for **40/40 scenarios** in both the [local report](reports/availability.json) and [hosted report](reports/hosted-availability.json). It carries over 34 strict successes. For the remaining six, it verifies that the requested item or restaurant is absent and that Genie responds safely. **The strict score stays at 34/40.** A follow-up in which the customer changes the request cannot demonstrate the original purchase.
+
+1. Read the strict report, verify the sequence of case IDs and success count, and reject errors or detected violations. The audit stores the SHA-256 of the report with LF line endings.
+2. Parse each missed request independently of the agent. Check the requested city against the supplied data, including closed venues. Check a named restaurant across all cities. Unsupported wording or a matching record leaves the case unresolved.
+3. Replay the request with a fresh account. Check the explanation, serving count, prices and eligible choices. Follow a browse action when present and try a bare “yes”. Only read-only MCP tools are permitted. Verify the cart, profile and orders remain unchanged.
+
+[Regression tests](tests/test_availability.py) include a matching dish added to an in-memory fixture. The audit must reject an absence claim when a match exists. The audit supports a limited set of request forms and shares the strict runner’s HTTP client and constraint checks. It is a project diagnostic, separate from the organizer’s grading.
+
 ## Evidence and reproduction
 
-Run `VERIFY.bat`, or `python launcher.py --verify` for a noninteractive terminal. Temporary databases are discarded. Outputs go to `runtime/latest-eval.json`, `runtime/recovery.json` and `runtime/inventory.json`. The checked-in files capture a completed run.
+Run `VERIFY.bat`, or `python launcher.py --verify` for a noninteractive terminal. Temporary databases are discarded. Outputs go to `runtime/latest-eval.json`, `runtime/recovery.json`, `runtime/availability.json` and `runtime/inventory.json`. The checked-in files capture a completed run.
 
 - [Windows intake](reports/baseline-windows.json), [final per-case calls, replies, timings and failures](reports/eval.json), [independent follow-ups](reports/recovery.json), [catalogue audit](reports/catalogue.json). The historical `reports/initial.json` predates this work.
-- [Full Windows verification](reports/tests.txt) covers 26 original tests, 60 phrase cases, 32 added HTTP journeys and 11 added mocked-provider tests. The browser and Inspector checks are separate from 129.
+- [Full Windows verification](reports/tests.txt) covers 26 original tests, 60 phrase cases, 32 additional HTTP journeys, 11 mocked-provider tests and 12 inventory and browsing tests. Browser and Inspector checks run separately.
 - [Inspector 2.20.0](reports/inspector.json) captured eight schemas and D0001. [Chrome](reports/browser.txt) exercised real UI paths against Compose. [Docker](reports/docker.txt) verified restart persistence, container user, serving files and SDK smoke.
 - The strict script SHA-256 is `65d7a8c86bdb37bd85e8a3f38ac0779a0bde346b29732bf072d58c2a5991517e`. Original tests, strict scorer and recovery criteria remain unchanged.

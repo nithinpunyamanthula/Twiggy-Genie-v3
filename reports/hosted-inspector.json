@@ -213,6 +213,20 @@
               "title": "Message",
               "type": "string"
             },
+            "minimum_unit_price": {
+              "anyOf": [
+                {
+                  "maximum": 100000,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Minimum Unit Price"
+            },
             "restaurants": {
               "items": {
                 "$ref": "#/$defs/Restaurant"
@@ -571,6 +585,20 @@
               "default": "",
               "title": "Message",
               "type": "string"
+            },
+            "minimum_unit_price": {
+              "anyOf": [
+                {
+                  "maximum": 100000,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Minimum Unit Price"
             },
             "restaurants": {
               "items": {

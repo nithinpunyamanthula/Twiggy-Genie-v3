@@ -1,0 +1,136 @@
+{
+  "summary": {
+    "attempts": 40,
+    "strict_successes": 34,
+    "verified_unavailable": 6,
+    "handled": 40,
+    "unresolved": 0
+  },
+  "strict_sha256_lf": "8408d1066a72d20a49077d9814cf1d2c6dddeec11c1e406fda2e04e234102c05",
+  "checks": [
+    {
+      "id": 5,
+      "field": "query",
+      "target": "paneer biryanis",
+      "city": "Pune",
+      "quantity": 10,
+      "cap": 400,
+      "city_rows": 500,
+      "exact_matches": 0,
+      "minimum_unit_price": 92,
+      "action": {
+        "label": "Show options for 4 servings",
+        "prompt": "Show other options for 4 servings"
+      },
+      "read_only_calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "view_cart",
+        "search_restaurants"
+      ],
+      "verified": true
+    },
+    {
+      "id": 6,
+      "field": "restaurant_name",
+      "target": "spice house 7",
+      "city": "Bengaluru",
+      "quantity": 1,
+      "cap": 500,
+      "city_rows": 500,
+      "exact_matches": 0,
+      "minimum_unit_price": 92,
+      "action": {
+        "label": "View Dosa Junction 7 menu",
+        "prompt": "Show menu R007"
+      },
+      "read_only_calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "view_cart",
+        "get_menu"
+      ],
+      "verified": true
+    },
+    {
+      "id": 15,
+      "field": "query",
+      "target": "chicken biryani",
+      "city": "Delhi",
+      "quantity": 2,
+      "cap": 500,
+      "city_rows": 500,
+      "exact_matches": 0,
+      "minimum_unit_price": 92,
+      "action": null,
+      "read_only_calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "verified": true
+    },
+    {
+      "id": 20,
+      "field": "cuisine",
+      "target": "dessert",
+      "city": "Mumbai",
+      "quantity": 1,
+      "cap": 149,
+      "city_rows": 500,
+      "exact_matches": 0,
+      "minimum_unit_price": 114,
+      "action": {
+        "label": "Browse other courses within ₹149",
+        "prompt": "Show other options"
+      },
+      "read_only_calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "view_cart",
+        "search_restaurants"
+      ],
+      "verified": true
+    },
+    {
+      "id": 29,
+      "field": "query",
+      "target": "chicken biryani",
+      "city": "Pune",
+      "quantity": 2,
+      "cap": 500,
+      "city_rows": 500,
+      "exact_matches": 0,
+      "minimum_unit_price": 92,
+      "action": null,
+      "read_only_calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "verified": true
+    },
+    {
+      "id": 34,
+      "field": "cuisine",
+      "target": "dessert",
+      "city": "Hyderabad",
+      "quantity": 1,
+      "cap": 149,
+      "city_rows": 500,
+      "exact_matches": 0,
+      "minimum_unit_price": 184,
+      "action": null,
+      "read_only_calls": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "verified": true
+    }
+  ]
+}
