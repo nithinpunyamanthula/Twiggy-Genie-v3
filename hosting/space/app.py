@@ -12,6 +12,7 @@ os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
 import spaces
 import gradio as gr
+import torch  # noqa: F401 - load the Spaces torch hooks before the GPU worker forks
 import uvicorn
 
 # This archive is built from tracked runtime paths by scripts/package_space.py.
@@ -24,6 +25,7 @@ if os.getenv("SPACE_HOST"):
     os.environ["PUBLIC_URL"] = "https://" + os.environ["SPACE_HOST"]
 
 from genie import catalogue as cat
+from genie.cpu_search import CPUWorker
 from genie.discovery import Ranker, describe, embed
 from genie.main import app
 from genie.models import CITIES, TAGS
@@ -38,7 +40,7 @@ def rank_gpu(query, labels, deadline):
     return embed(query, labels, "cuda")
 
 
-ranker = Ranker(gpu=rank_gpu)
+ranker = Ranker(gpu=rank_gpu, cpu=CPUWorker())
 
 
 def run_search(query, city, diet, tags, budget, *, cpu_only=False):

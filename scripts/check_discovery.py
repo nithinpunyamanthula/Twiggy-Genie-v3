@@ -11,6 +11,7 @@ import httpx
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from genie import catalogue as cat
+from genie.cpu_search import CPUWorker
 from genie.discovery import PORTION, REVISION, Ranker, describe
 from genie.models import Profile
 
@@ -79,7 +80,7 @@ def main():
     def unavailable(*_):
         raise TimeoutError("simulated GPU queue timeout")
 
-    ranker = None if args.base else Ranker(gpu=unavailable)
+    ranker = None if args.base else Ranker(gpu=unavailable, cpu=CPUWorker())
     with httpx.Client(base_url=args.base or "", timeout=120, trust_env=False) as client:
         # Compare automatic device selection with direct CPU on identical inputs.
         for route, cases in (("discover", CASES[:2]), ("discover_cpu", CASES)):

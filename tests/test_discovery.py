@@ -3,9 +3,10 @@
 from contextvars import ContextVar
 from threading import Event
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from genie import catalogue
+from genie.cpu_search import CPUWorker
 from genie.discovery import PORTION, Ranker, describe, search
 from genie.models import Profile
 
@@ -165,3 +166,35 @@ class Devices(unittest.TestCase):
         self.assertTrue(dishes)
         self.assertTrue(all("Biryani" in d.name for d in dishes))
         self.assertFalse(search("something refreshing", Profile(), engine)[0])
+
+
+class CPUIsolation(unittest.TestCase):
+    @patch("genie.cpu_search.subprocess.Popen")
+    def test_worker_is_cached_and_only_accepts_cpu(self, launch):
+        process = launch.return_value
+        process.poll.return_value = None
+        process.stdout.readline.side_effect = ["[0.4]\n", "[0.7]\n"]
+        worker = CPUWorker()
+        self.addCleanup(worker.close)
+        with self.assertRaises(ValueError):
+            worker("a", ["b"], "cuda")
+        launch.assert_not_called()
+        self.assertEqual(worker("rice", ["biryani"], "cpu"), [0.4])
+        self.assertEqual(worker("salad", ["greens"], "cpu"), [0.7])
+        launch.assert_called_once()
+        self.assertEqual(launch.call_args.kwargs["env"]["CUDA_VISIBLE_DEVICES"], "")
+        self.assertEqual(process.stdin.write.call_count, 2)
+
+    @patch("genie.cpu_search.subprocess.Popen")
+    def test_worker_eof_restarts_on_next_query(self, launch):
+        first, second = Mock(), Mock()
+        first.stdout.readline.return_value = ""
+        second.stdout.readline.return_value = "[0.65]"
+        launch.side_effect = [first, second]
+        worker = CPUWorker()
+        self.addCleanup(worker.close)
+        with self.assertRaises(RuntimeError):
+            worker("salad", ["greens"], "cpu")
+        first.wait.assert_called_once()
+        self.assertEqual(worker("rice", ["biryani"], "cpu"), [0.65])
+        self.assertEqual(launch.call_count, 2)
