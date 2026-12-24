@@ -3,12 +3,15 @@
 import os
 import sys
 import tempfile
+from time import monotonic
 from pathlib import Path
 from zipfile import ZipFile
 
+os.environ.setdefault("OMP_NUM_THREADS", "2")
+os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+
 import spaces
 import gradio as gr
-import torch
 import uvicorn
 
 # This archive is built from tracked runtime paths by scripts/package_space.py.
@@ -21,66 +24,45 @@ if os.getenv("SPACE_HOST"):
     os.environ["PUBLIC_URL"] = "https://" + os.environ["SPACE_HOST"]
 
 from genie import catalogue as cat
-from genie.db import Problem
+from genie.discovery import Ranker, describe, embed
 from genie.main import app
-from genie.models import CITIES, TAGS, Profile
+from genie.models import CITIES, TAGS
 from genie.protocol import endpoint
 
 
 @spaces.GPU(duration=40)
-def rank(query, names):
-    """Embed the query and unique menu labels together on the assigned GPU."""
-    from transformers import AutoModel, AutoTokenizer
+def rank_gpu(query, labels, deadline):
+    # The scheduler may deliver a worker after the caller has switched to CPU.
+    if monotonic() >= deadline:
+        return []  # The expired request no longer needs inference.
+    return embed(query, labels, "cuda")
 
-    repo = "sentence-transformers/all-MiniLM-L6-v2"
-    revision = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
-    tokenizer = AutoTokenizer.from_pretrained(repo, revision=revision)
-    model = AutoModel.from_pretrained(
-        repo, revision=revision, use_safetensors=True
-    ).eval().to("cuda")
-    batch = tokenizer(
-        [query, *names], padding=True, truncation=True, max_length=64,
-        return_tensors="pt",
-    ).to("cuda")
-    with torch.inference_mode():
-        states = model(**batch).last_hidden_state
-        mask = batch["attention_mask"].unsqueeze(-1)
-        pooled = (states * mask).sum(1) / mask.sum(1).clamp_min(1)
-        vectors = torch.nn.functional.normalize(pooled, dim=1)
-        return (vectors[1:] @ vectors[0]).cpu().tolist()
+
+ranker = Ranker(gpu=rank_gpu)
+
+
+def run_search(query, city, diet, tags, budget, *, cpu_only=False):
+    try:
+        return describe(query, city, diet, tags, budget, ranker, cpu_only=cpu_only)
+    except ValueError as exc:
+        raise gr.Error(str(exc)) from None
 
 
 def discover(query, city, diet, tags, budget):
-    """The demo cannot read sessions, add to carts or approve orders."""
-    if not query.strip() or len(query) > 150:
-        raise gr.Error("Describe the food you want in 1 to 150 characters.")
-    profile = Profile(city=city, diet=diet, allergens=tags or [], budget=budget)
-    choices = {}
-    for item in cat.DISHES.values():
-        if item["price"] > profile.budget:
-            continue
-        try:
-            dish = cat.inspect_dish(profile, profile, item)
-        except Problem:
-            continue
-        label = f"{dish.name} ({dish.cuisine})"
-        if label not in choices or dish.price < choices[label].price:
-            choices[label] = dish
-    if not choices:
-        return "No open venue matched these filters."
-    scores = rank(query.strip(), list(choices))
-    best = sorted(zip(scores, choices.values()), key=lambda pair: -pair[0])[:5]
-    return "\n\n".join(
-        f"{d.id} · {d.name} · ₹{d.price} · {d.eta_minutes} min\n"
-        f"{d.restaurant_name} · Listed allergens: {', '.join(d.allergens) or 'none'}"
-        for _, d in best
-    )
+    """Rank eligible menu items. Fall back to CPU if ZeroGPU is busy."""
+    return run_search(query, city, diet, tags, budget)
+
+
+def discover_cpu(query, city, diet, tags, budget):
+    """Use the same semantic model and menu filters without a GPU request."""
+    return run_search(query, city, diet, tags, budget, cpu_only=True)
 
 
 with gr.Blocks(title="Twiggy Genie | Find a dish") as demo:
     gr.Markdown(
         "# Find a dish by description\n"
-        "MiniLM ranks dishes by meaning. Use the filters for all restrictions. "
+        "Search by name or description. MiniLM switches to CPU if the GPU is busy. "
+        "Each result shows one offer per dish. Use the filters for all restrictions. "
         "These settings are separate from your account. Ingredient tags cannot "
         "rule out cross-contact. [Open Twiggy Genie](/) to review and order."
     )
@@ -90,9 +72,13 @@ with gr.Blocks(title="Twiggy Genie | Find a dish") as demo:
         diet = gr.Dropdown(cat.DIETS, value="veg", label="Diet")
         budget = gr.Slider(50, 2000, value=500, step=10, label="Max rupees per dish")
     tags = gr.CheckboxGroup(TAGS, label="Exclude listed allergens")
-    button = gr.Button("Find matching dishes", variant="primary")
+    with gr.Row():
+        button = gr.Button("Find matching dishes", variant="primary")
+        cpu_button = gr.Button("Search on CPU")
     results = gr.Textbox(label="Closest matches", lines=12, interactive=False)
-    button.click(discover, [query, city, diet, tags, budget], results)
+    fields = [query, city, diet, tags, budget]
+    button.click(discover, fields, results, api_name="discover")
+    cpu_button.click(discover_cpu, fields, results, api_name="discover_cpu")
 
 # The MCP fallback must remain the last route.
 assert app.router.routes[-1].app is endpoint

@@ -41,10 +41,17 @@ $py = '.\.venv\Scripts\python.exe'
 & $py scripts/smoke.py --base $base
 & $py scripts/inspector_check.py --base $base --output runtime/hosted-inspector.json
 & $py scripts/hosted_checks.py --base $base
+& $py scripts/check_discovery.py --base $base --output runtime/hosted-discovery.json
 & $py scripts/evaluate.py --base $base --output runtime/hosted-eval.json
 & $py scripts/availability_eval.py --base $base --strict runtime/hosted-eval.json --output runtime/hosted-availability.json
 & $py scripts/recovery.py --base $base --eval runtime/hosted-eval.json --output runtime/hosted-recovery.json
 ```
+
+### Verify menu retrieval
+
+The Gradio interface exposes `/discover` and `/discover_cpu` under `/discover/gradio_api/call/`. Both accept a description, city, diet, list of excluded tags and per-dish rupee limit, in that order. The first line of each successful response identifies the scoring backend. `scripts/check_discovery.py` checks named dishes, descriptive terms, duplicate portions, exclusions, prices, empty results and parity between the two routes. It calls the public Space using HTTP only.
+
+For an offline device test, use an environment with PyTorch, Transformers, the pinned model snapshot and the core app requirements available. Run `python scripts/check_discovery.py --output runtime/local-discovery.json`. This simulates a GPU timeout and scores on the real CPU model. The normal test suite uses fake scores and does not require model weights.
 
 ## Self-hosting with persistent storage
 

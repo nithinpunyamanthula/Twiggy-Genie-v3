@@ -86,7 +86,11 @@ The one-process design keeps deployment and local startup simple. SQLite seriali
 
 ## Hosted search
 
-The [Space entry point](hosting/space/app.py) mounts a separate Gradio page at `/discover/`. It filters the public catalogue by city, opening status, diet, excluded tags and price. [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) embeds the query and eligible labels in one batch. Cosine similarity ranks up to five labels. The search picks the least expensive eligible offer per label. A weak match can still rank in the top five. These results are suggestions and have no checkout authority. Neither a session bearer nor a cart enters the embedding request. Ordering and remote MCP remain available independently of GPU search quota.
+The [Space entry point](hosting/space/app.py) mounts a separate Gradio page at `/discover/`. The [search module](genie/discovery.py) filters the public catalogue by city, opening status, diet, excluded tags and price before embedding. Supported limits in the query may tighten the selected filters. The selected profile and cart from chat stay separate. The search can never approve an order.
+
+Search keeps one offer per base dish. It prefers an explicitly requested size, then the lowest price, highest rating, shortest delivery time and finally the dish ID. A small culinary vocabulary links terms such as “crepe” to dosa and “rice” to biryani. These terms support retrieval only. Ingredient checks always use the structured catalogue. Recognized food terms must all be present in the name, cuisine or related terms. Exact names rank first. The remaining results combine 75% [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) cosine similarity with 25% literal term coverage. Up to five distinct dishes are shown. Broad descriptions are approximate.
+
+Automatic search waits up to eight seconds for a GPU result. Scheduling errors, timeouts or invalid scores trigger CPU inference with the same pinned MiniLM weights, pooling and eligibility checks. The service limits GPU requests to one at a time and pauses new GPU attempts for 90 seconds after a failure. A late allocation skips inference if its deadline has expired. The **Search on CPU** button bypasses scheduling. CPU inference runs one batch at a time and caches the model, so a cold load can add latency. A clearly labeled keyword search preserves the same filters if model loading or inference fails on both devices. Ordering and MCP are independent of this search.
 
 ## Added workflow details
 
