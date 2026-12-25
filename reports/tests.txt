@@ -10,6 +10,32 @@ test_browse_course (tests.test_availability.MissingStock.test_browse_course) ...
 test_explicit_one_after_miss (tests.test_availability.MissingStock.test_explicit_one_after_miss) ... ok
 test_missing_venue_hint (tests.test_availability.MissingStock.test_missing_venue_hint) ... ok
 test_reduce_party_by_choice (tests.test_availability.MissingStock.test_reduce_party_by_choice) ... ok
+test_worker_eof_restarts_on_next_query (tests.test_discovery.CPUIsolation.test_worker_eof_restarts_on_next_query) ... ok
+test_worker_is_cached_and_only_accepts_cpu (tests.test_discovery.CPUIsolation.test_worker_is_cached_and_only_accepts_cpu) ... ok
+test_cpu_button_never_schedules_gpu (tests.test_discovery.Devices.test_cpu_button_never_schedules_gpu) ... ok
+test_gpu_context_and_output (tests.test_discovery.Devices.test_gpu_context_and_output) ... ok
+test_malformed_gpu_scores_retry_on_cpu (tests.test_discovery.Devices.test_malformed_gpu_scores_retry_on_cpu) ... GPU search unavailable (ValueError), using CPU
+GPU search unavailable (ValueError), using CPU
+GPU search unavailable (ValueError), using CPU
+GPU search unavailable (ValueError), using CPU
+GPU search unavailable (TypeError), using CPU
+ok
+test_missing_weights_give_labeled_keyword_results (tests.test_discovery.Devices.test_missing_weights_give_labeled_keyword_results) ... CPU model unavailable (OSError), using keywords
+CPU model unavailable (OSError), using keywords
+ok
+test_pending_worker_never_blocks_second_user (tests.test_discovery.Devices.test_pending_worker_never_blocks_second_user) ... GPU search unavailable (TimeoutError), using CPU
+ok
+test_quota_failure_cools_down (tests.test_discovery.Devices.test_quota_failure_cools_down) ... GPU search unavailable (RuntimeError), using CPU
+ok
+test_invalid_input (tests.test_discovery.Retrieval.test_invalid_input) ... ok
+test_lowest_cost_eligible_offer (tests.test_discovery.Retrieval.test_lowest_cost_eligible_offer) ... ok
+test_more_than_one_description (tests.test_discovery.Retrieval.test_more_than_one_description) ... ok
+test_no_duplicate_families_and_explicit_size (tests.test_discovery.Retrieval.test_no_duplicate_families_and_explicit_size) ... ok
+test_only_safe_candidates_reach_ranking (tests.test_discovery.Retrieval.test_only_safe_candidates_reach_ranking) ... ok
+test_rice_uses_other_families_when_filtered (tests.test_discovery.Retrieval.test_rice_uses_other_families_when_filtered) ... ok
+test_semantic_scores_break_ties (tests.test_discovery.Retrieval.test_semantic_scores_break_ties) ... ok
+test_specific_dish_beats_generic_alternatives (tests.test_discovery.Retrieval.test_specific_dish_beats_generic_alternatives) ... ok
+test_unavailable_does_not_call_the_model (tests.test_discovery.Retrieval.test_unavailable_does_not_call_the_model) ... ok
 test_all_injected_descriptions (tests.test_http.System.test_all_injected_descriptions) ... ok
 test_api_and_filters (tests.test_http.System.test_api_and_filters) ... ok
 test_auth_session (tests.test_http.System.test_auth_session) ... ok
@@ -203,18 +229,18 @@ test_unstructured (tests.test_provider.Provider.test_unstructured) ... ok
 test_validated_intersection (tests.test_provider.Provider.test_validated_intersection) ... ok
 
 ----------------------------------------------------------------------
-Ran 141 tests in 23.861s
+Ran 158 tests in 108.912s
 
 OK
 
-Twiggy Genie  http://127.0.0.1:8001
-MCP endpoint  http://127.0.0.1:8001/mcp
+Twiggy Genie  http://127.0.0.1:9133
+MCP endpoint  http://127.0.0.1:9133/mcp
 Press Ctrl+C to stop.
 
-INFO:     Started server process [32604]
+INFO:     Started server process [19060]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
-INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     Uvicorn running on http://127.0.0.1:9133 (Press CTRL+C to quit)
 Static v1 catalogue audit only. No end-to-end tests or scores.
 120 restaurants, 3000 dishes. CSV, JSON, IDs and parent links verified.
 111 open. Closed IDs: R013, R026, R039, R052, R065, R078, R091, R104, R117
@@ -312,8 +338,8 @@ Smoke test passed. Synthetic order cancelled.
   ],
   "total_tool_calls": 149,
   "mean_tool_calls": 3.725,
-  "mean_ms": 289.83,
-  "p95_ms": 483.3,
+  "mean_ms": 662.0,
+  "p95_ms": 1710.15,
   "model_cost_usd": 0,
   "engines": {
     "local": 57

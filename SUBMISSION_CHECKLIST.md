@@ -27,10 +27,10 @@
 
 The recorded checks use public examples and synthetic orders. The organizer runs the hidden evaluation independently.
 
-## Public verification on 22–23 December 2026
+## Public verification on 22–25 December 2026
 
 - The repository opened in Chrome Incognito on 22 December. A fresh guest could use the [public solution](https://nithinpunyamanthula-twiggy-genie-v3.hf.space/) and reach simulated delivery.
 - The [hosted suite](reports/hosted-checks.txt) passed all 24 checks, including browsing alternatives, owner isolation and high-value approval. [Inspector](reports/hosted-inspector.json) and the Python SDK connected over HTTPS.
 - [Strict results](reports/hosted-eval.json) and [separate follow-ups](reports/hosted-recovery.json) record the same six original misses as the local run. The [availability audit](reports/hosted-availability.json) confirmed each missing target and verified read-only behavior.
-- The public search UI returned five results per run on 23 December. For “a warm rice dish”, all five unfiltered Lemon Rice results listed peanut. Excluding peanut returned five Paneer Tikka Salad variants with no peanut tag. These met the filters but were a weak match for rice. Two earlier API calls timed out waiting for a free GPU.
+- The [public semantic search](https://nithinpunyamanthula-twiggy-genie-v3.hf.space/discover/) passed [13 route checks](reports/hosted-discovery.json). The Hyderabad vegetarian rice search with peanut excluded returned two distinct biryanis on both GPU and CPU. A GPU recheck succeeded after CPU inference. A [separate local run](reports/discovery.json) forced GPU unavailability and verified real CPU fallback. See [search timings and limits](EVALUATION_REPORT.md#semantic-search).
 - [Deployment notes](DEPLOYMENT.md#hugging-face-spaces) describe cold starts, temporary data and how to repeat the checks. Future uptime, the remaining days of commit history and personal walkthrough are outside these checks.

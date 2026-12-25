@@ -24,6 +24,6 @@ test_telugu_order_and_edit (__main__.Hosted.test_telugu_order_and_edit) ... ok
 test_unseen_rain_request (__main__.Hosted.test_unseen_rain_request) ... ok
 
 ----------------------------------------------------------------------
-Ran 24 tests in 215.730s
+Ran 24 tests in 330.071s
 
 OK

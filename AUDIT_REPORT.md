@@ -24,7 +24,7 @@ The official SDK, in-process catalogue index, Argon2id, digested sessions, seria
 
 ## Verification matrix after changes
 
-The [Windows log](reports/tests.txt) records 141 tests passing. Existing test files remain intact. The entries below identify representative independent checks.
+The [Windows log](reports/tests.txt) records 158 tests passing. Existing test files remain intact. The entries below identify representative independent checks.
 
 | Requirement | Implementation | Evidence |
 |---|---|---|

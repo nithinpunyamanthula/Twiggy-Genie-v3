@@ -1,0 +1,239 @@
+{
+  "origin": "local CPU with simulated GPU timeout",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "passed": 13,
+  "results": [
+    {
+      "route": "discover",
+      "query": "a warm rice dish",
+      "city": "Hyderabad",
+      "diet": "veg",
+      "excluded": [],
+      "budget": 500,
+      "backend": "MiniLM · CPU (GPU fallback)",
+      "ids": [
+        "D0846",
+        "D2499",
+        "D2498"
+      ],
+      "families": [
+        "Lemon Rice",
+        "Paneer Biryani",
+        "Veg Dum Biryani"
+      ],
+      "ms": 67922.0
+    },
+    {
+      "route": "discover",
+      "query": "a warm rice dish",
+      "city": "Hyderabad",
+      "diet": "veg",
+      "excluded": [
+        "peanut"
+      ],
+      "budget": 500,
+      "backend": "MiniLM · CPU (GPU fallback)",
+      "ids": [
+        "D2499",
+        "D2498"
+      ],
+      "families": [
+        "Paneer Biryani",
+        "Veg Dum Biryani"
+      ],
+      "ms": 94.0
+    },
+    {
+      "route": "discover_cpu",
+      "query": "a warm rice dish",
+      "city": "Hyderabad",
+      "diet": "veg",
+      "excluded": [],
+      "budget": 500,
+      "backend": "MiniLM · CPU",
+      "ids": [
+        "D0846",
+        "D2499",
+        "D2498"
+      ],
+      "families": [
+        "Lemon Rice",
+        "Paneer Biryani",
+        "Veg Dum Biryani"
+      ],
+      "ms": 78.0
+    },
+    {
+      "route": "discover_cpu",
+      "query": "a warm rice dish",
+      "city": "Hyderabad",
+      "diet": "veg",
+      "excluded": [
+        "peanut"
+      ],
+      "budget": 500,
+      "backend": "MiniLM · CPU",
+      "ids": [
+        "D2499",
+        "D2498"
+      ],
+      "families": [
+        "Paneer Biryani",
+        "Veg Dum Biryani"
+      ],
+      "ms": 94.0
+    },
+    {
+      "route": "discover_cpu",
+      "query": "rice without peanuts",
+      "city": "Hyderabad",
+      "diet": "veg",
+      "excluded": [],
+      "budget": 500,
+      "backend": "MiniLM · CPU",
+      "ids": [
+        "D2499",
+        "D2498"
+      ],
+      "families": [
+        "Paneer Biryani",
+        "Veg Dum Biryani"
+      ],
+      "ms": 78.0
+    },
+    {
+      "route": "discover_cpu",
+      "query": "cottage cheese",
+      "city": "Pune",
+      "diet": "veg",
+      "excluded": [],
+      "budget": 500,
+      "backend": "MiniLM · CPU",
+      "ids": [
+        "D2815",
+        "D1462",
+        "D0412"
+      ],
+      "families": [
+        "Paneer Butter Masala",
+        "Chilli Paneer",
+        "Kadai Paneer"
+      ],
+      "ms": 78.0
+    },
+    {
+      "route": "discover_cpu",
+      "query": "steamed breakfast",
+      "city": "Bengaluru",
+      "diet": "veg",
+      "excluded": [],
+      "budget": 500,
+      "backend": "MiniLM · CPU",
+      "ids": [
+        "D2125"
+      ],
+      "families": [
+        "Idli Sambar"
+      ],
+      "ms": 63.0
+    },
+    {
+      "route": "discover_cpu",
+      "query": "veg dum biryani",
+      "city": "Hyderabad",
+      "diet": "veg",
+      "excluded": [],
+      "budget": 500,
+      "backend": "MiniLM · CPU",
+      "ids": [
+        "D2498"
+      ],
+      "families": [
+        "Veg Dum Biryani"
+      ],
+      "ms": 47.0
+    },
+    {
+      "route": "discover_cpu",
+      "query": "something sweet",
+      "city": "Delhi",
+      "diet": "veg",
+      "excluded": [],
+      "budget": 500,
+      "backend": "MiniLM · CPU",
+      "ids": [
+        "D2167",
+        "D2165",
+        "D2773",
+        "D2759"
+      ],
+      "families": [
+        "Rasmalai",
+        "Peanut Chikki",
+        "Gulab Jamun",
+        "Fruit Custard"
+      ],
+      "ms": 93.0
+    },
+    {
+      "route": "discover_cpu",
+      "query": "masala dosa",
+      "city": "Bengaluru",
+      "diet": "veg",
+      "excluded": [],
+      "budget": 500,
+      "backend": "MiniLM · CPU",
+      "ids": [
+        "D2118",
+        "D2114"
+      ],
+      "families": [
+        "Masala Dosa",
+        "Mysore Masala Dosa"
+      ],
+      "ms": 78.0
+    },
+    {
+      "route": "discover_cpu",
+      "query": "a fresh salad",
+      "city": "Hyderabad",
+      "diet": "veg",
+      "excluded": [],
+      "budget": 500,
+      "backend": "MiniLM · CPU",
+      "ids": [
+        "D1147",
+        "D1741"
+      ],
+      "families": [
+        "Quinoa Salad",
+        "Paneer Tikka Salad"
+      ],
+      "ms": 79.0
+    },
+    {
+      "route": "discover_cpu",
+      "query": "chicken biryani",
+      "city": "Hyderabad",
+      "diet": "veg",
+      "excluded": [],
+      "budget": 500,
+      "backend": "No eligible match for this description and these filters.",
+      "ids": [],
+      "families": [],
+      "ms": 15.0
+    },
+    {
+      "route": "discover_cpu",
+      "query": "rice",
+      "city": "Hyderabad",
+      "diet": "veg",
+      "excluded": [],
+      "budget": 100,
+      "backend": "No eligible match for this description and these filters.",
+      "ids": [],
+      "families": [],
+      "ms": 16.0
+    }
+  ]
+}

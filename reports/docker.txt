@@ -1,5 +1,11 @@
- Container twiggygeniecheck-twiggy-1 Restarting
- Container twiggygeniecheck-twiggy-1 Started
+Docker verification on 25 December 2026
+Source 1726ae019fc8ce1fdb7cfc4b24c6fa9eddf37b75
+Image sha256:78489d4036aa69575873acac07f53013a577a05b7ba5384edd2b011823113fe9
+Restart, health, original session and exact cart verified.
+Runtime UID 10001
+Serving data files
+dishes.json
+restaurants.json
 Authenticated. Eight typed MCP tools found.
 search_restaurants OK
 get_menu OK
@@ -12,6 +18,4 @@ place_order INVALID_CONFIRMATION
 track_order OK
 cancel_order OK
 Smoke test passed. Synthetic order cancelled.
-health {'ok': True}
-PASS same session and exact cart after Compose restart
-PASS non-root and two serving data files
+Inspector 2.20.0 listed 8 typed tools. D0001 addition confirmed via Commerce API.

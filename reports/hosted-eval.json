@@ -17,8 +17,8 @@
     ],
     "total_tool_calls": 149,
     "mean_tool_calls": 3.725,
-    "mean_ms": 2854.37,
-    "p95_ms": 11670.31,
+    "mean_ms": 1011.43,
+    "p95_ms": 2119.04,
     "model_cost_usd": 0,
     "engines": {
       "local": 57
@@ -54,7 +54,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 20130.69,
+      "latency_ms": 1130.08,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -94,7 +94,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 2449.5,
+      "latency_ms": 1079.9099999999999,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -125,7 +125,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 652.99,
+      "latency_ms": 950.35,
       "success": true,
       "violations": [],
       "suggestions": [
@@ -155,7 +155,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 614.84,
+      "latency_ms": 770.86,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -184,7 +184,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 971.04,
+      "latency_ms": 770.26,
       "success": false,
       "violations": [],
       "suggestions": [],
@@ -212,7 +212,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1713.45,
+      "latency_ms": 840.6,
       "success": false,
       "violations": [],
       "suggestions": [
@@ -254,7 +254,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 6429.71,
+      "latency_ms": 1054.82,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -294,7 +294,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1917.48,
+      "latency_ms": 1138.68,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -334,7 +334,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 3952.0299999999997,
+      "latency_ms": 1038.91,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -364,7 +364,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 864.18,
+      "latency_ms": 661.29,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -390,7 +390,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1972.43,
+      "latency_ms": 432.77,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -419,7 +419,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 3916.55,
+      "latency_ms": 670.75,
       "success": true,
       "violations": [],
       "suggestions": [
@@ -461,7 +461,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1398.77,
+      "latency_ms": 1032.17,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -501,7 +501,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1652.5700000000002,
+      "latency_ms": 1077.6200000000001,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -531,7 +531,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 799.19,
+      "latency_ms": 599.46,
       "success": false,
       "violations": [],
       "suggestions": [
@@ -573,7 +573,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1230.99,
+      "latency_ms": 1133.06,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -603,7 +603,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 955.37,
+      "latency_ms": 873.11,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -629,7 +629,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 779.58,
+      "latency_ms": 486.98,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -658,7 +658,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 662.21,
+      "latency_ms": 680.67,
       "success": true,
       "violations": [],
       "suggestions": [
@@ -690,7 +690,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 671.45,
+      "latency_ms": 714.3,
       "success": false,
       "violations": [],
       "suggestions": [],
@@ -728,7 +728,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1463.77,
+      "latency_ms": 1149.63,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -768,7 +768,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 2612.33,
+      "latency_ms": 1066.28,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -808,7 +808,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1207.1999999999998,
+      "latency_ms": 1139.43,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -838,7 +838,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 756.83,
+      "latency_ms": 683.52,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -864,7 +864,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 803.1,
+      "latency_ms": 446.89,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -893,7 +893,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1840.48,
+      "latency_ms": 725.05,
       "success": true,
       "violations": [],
       "suggestions": [
@@ -935,7 +935,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 3997.46,
+      "latency_ms": 1060.44,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -975,7 +975,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 23039.260000000002,
+      "latency_ms": 1116.59,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1005,7 +1005,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 734.68,
+      "latency_ms": 666.37,
       "success": false,
       "violations": [],
       "suggestions": [
@@ -1047,7 +1047,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1982.65,
+      "latency_ms": 1108.37,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1077,7 +1077,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 852.04,
+      "latency_ms": 625.3,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1103,7 +1103,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 775.0,
+      "latency_ms": 2119.04,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1132,7 +1132,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 971.3,
+      "latency_ms": 2208.64,
       "success": true,
       "violations": [],
       "suggestions": [
@@ -1164,7 +1164,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 812.82,
+      "latency_ms": 716.51,
       "success": false,
       "violations": [],
       "suggestions": [],
@@ -1202,7 +1202,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 11670.31,
+      "latency_ms": 1291.58,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1242,7 +1242,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 3603.59,
+      "latency_ms": 1644.92,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1282,7 +1282,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1215.94,
+      "latency_ms": 1410.75,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1312,7 +1312,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 675.47,
+      "latency_ms": 746.69,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1338,7 +1338,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 569.18,
+      "latency_ms": 786.17,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1367,7 +1367,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 856.19,
+      "latency_ms": 2608.32,
       "success": true,
       "violations": [],
       "suggestions": [

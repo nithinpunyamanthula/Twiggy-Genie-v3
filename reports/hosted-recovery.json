@@ -56,7 +56,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 3202.56,
+      "latency_ms": 3110.3,
       "passed": true,
       "open_matches": 0,
       "inputs": [
@@ -107,7 +107,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 2312.3599999999997,
+      "latency_ms": 1683.3899999999999,
       "passed": true,
       "open_matches": 0,
       "inputs": [
@@ -156,7 +156,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1689.6100000000001,
+      "latency_ms": 1594.08,
       "passed": true,
       "open_matches": 0,
       "inputs": [
@@ -195,7 +195,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1374.6399999999999,
+      "latency_ms": 1098.64,
       "passed": true,
       "open_matches": 0,
       "inputs": [
@@ -243,7 +243,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1907.05,
+      "latency_ms": 1606.57,
       "passed": true,
       "open_matches": 0,
       "inputs": [
@@ -282,7 +282,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1506.0900000000001,
+      "latency_ms": 1169.51,
       "passed": true,
       "open_matches": 0,
       "inputs": [
