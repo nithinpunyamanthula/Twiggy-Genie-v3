@@ -1,6 +1,58 @@
 """Rank eligible menu pairs and explain verified constraints without a model."""
 
 from itertools import combinations
+import re
+
+
+def comparison_request(text):
+    """Recognize references to the visible shortlist. Only an explicit verb selects."""
+    if text in (
+        "compare",
+        "compare these",
+        "compare options",
+        "compare these options",
+        "show price and delivery comparison",
+        "compare them",
+    ):
+        return ("both", False)
+    if re.fullmatch(
+        r"which(?: one| option)? (?:arrives first|comes first|arrives fastest)", text
+    ):
+        return ("eta_minutes", False)
+    match = re.fullmatch(
+        r"(?:please )?(?:(?:(add|choose|pick|take|order|i'll take|i want|go with)|"
+        r"which(?: one| option)? is|what is|what's|show(?: me)?) )?(?:the )?"
+        r"(cheapest|fastest|quickest)(?: one| option| of these)?(?: please)?",
+        text,
+    )
+    if match:
+        return ("price" if match[2] == "cheapest" else "eta_minutes", bool(match[1]))
+
+
+def comparison_text(picks, quantity, metric):
+    """Use exactly the same stable tie break as selection. Keep card positions intact."""
+    cheapest = min(picks, key=lambda d: d["price"])
+    fastest = min(picks, key=lambda d: d["eta_minutes"])
+
+    def summary(item):
+        unit = "serving" if quantity == 1 else "servings"
+        return (
+            f"{item['name']} from {item['restaurant_name']} costs "
+            f"₹{item['price'] * quantity:,} for {quantity} {unit} "
+            f"and takes about {item['eta_minutes']} min."
+        )
+
+    if metric == "price":
+        result = f"Lowest total — {summary(cheapest)}"
+    elif metric == "eta_minutes":
+        result = f"Fastest delivery — {summary(fastest)}"
+    elif cheapest["id"] == fastest["id"]:
+        result = f"Cheapest and fastest among these options — {summary(cheapest)}"
+    else:
+        result = (
+            f"Lowest total — {summary(cheapest)} Fastest delivery — {summary(fastest)}"
+        )
+    return result + " Which would you like?"
 
 
 def pair(rows, budget):

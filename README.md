@@ -25,6 +25,12 @@ Clone [the public repository](https://github.com/nithinpunyamanthula/Twiggy-Geni
 3. Expand the MCP trace. Send “Make it two.” ₹544 exceeds the effective ₹299 limit. The cart stays at one serving, and a plain yes after the blocked edit cannot spend the old preview.
 4. Select Review order, verify the total and approve. Follow the simulated states, or cancel before preparation. No money moves.
 
+## Compare alternatives
+
+Set **Delhi**, **non-vegetarian** and **₹500**. Ask for “chicken biryani for two”. The Delhi menu has no chicken biryani, so Genie shows two different chicken dishes with totals for both servings. Select **Compare price and delivery**, then say “I'll take the cheapest one”. Check that the preview matches the same dish, quantity and price. Only a separate confirmation places the order.
+
+For a quantity example, try “order four paneer biryanis” in Hyderabad with a ₹500 vegetarian budget. Genie offers to show the same dish for two. Neither changing the search nor comparing the results adds anything to the cart. [Before and after](EVALUATION_REPORT.md#ordering-improvements) · [Regression tests](tests/test_alternatives.py)
+
 ## Feature status
 
 | Component | Implementation |
@@ -82,13 +88,13 @@ Run [VERIFY.bat](VERIFY.bat), or `python launcher.py --verify` from the project 
 
 | Measurement | Windows, Python 3.12.8, local planner |
 |---|---:|
-| [Automated tests](reports/tests.txt) | 158/158 |
+| [Automated tests](reports/tests.txt) | 170/170 |
 | SDK smoke and [Inspector schemas](reports/inspector.json) | 8/8 tools |
 | [Strict original scenarios](reports/eval.json) | 34/40 (85%) |
 | [Catalogue and response audit](reports/availability.json) | 34 strict successes + 6 verified absences, 0 unresolved |
 | [Separate recovery checks](reports/recovery.json) | 6/6 |
 | Detected violating scenarios / execution errors | 0 / 0 |
-| Mean MCP calls / mean chat time / p95 | 3.725 / 662.00 ms / 1,710.15 ms |
+| Mean MCP calls / mean chat time / p95 | 3.725 / 242.81 ms / 355.58 ms |
 | External model usage and charges | 0 tokens, $0 |
 
 The [13 real-model checks](reports/discovery.json) also passed in a separate environment with PyTorch, Transformers and the pinned model. The two automatic requests used CPU fallback after a simulated GPU timeout. [Run the search checks](DEPLOYMENT.md#verify-menu-retrieval) separately from the standard launcher.

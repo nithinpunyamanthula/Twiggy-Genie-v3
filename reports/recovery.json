@@ -23,7 +23,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No open menu in Pune lists paneer biryani for this search. Even the cheapest eligible alternative costs ₹920 for 10 servings at ₹92 each. Nothing was added. Your ₹400 cap covers at most 4 servings. Which dish and serving count should I check?"
+          "text": "No open menu in Pune lists paneer biryani for this search. Even the cheapest eligible alternative costs ₹920 for 10 servings at ₹92 each. That’s ₹520 over your remaining budget. Nothing was added. Your ₹400 cap covers at most 4 servings. Which dish and serving count should I check?"
         },
         {
           "kind": "preview",
@@ -56,7 +56,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1022.6999999999999,
+      "latency_ms": 633.4,
       "passed": true,
       "open_matches": 0,
       "inputs": [
@@ -107,7 +107,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 762.3100000000001,
+      "latency_ms": 454.72,
       "passed": true,
       "open_matches": 0,
       "inputs": [
@@ -135,11 +135,11 @@
         },
         {
           "kind": "preview",
-          "text": "2 × Chicken Kathi Roll from Dragon Kitchen 69 · ₹342 · about 26 min. Place this order?"
+          "text": "2 × Chicken Kathi Roll (Special) from Dosa Cafe 21 · ₹184 · about 22 min. Place this order?"
         },
         {
           "kind": "placed",
-          "text": "Order placed for ₹342. I’ll track it here."
+          "text": "Order placed for ₹184. I’ll track it here."
         }
       ],
       "usage": [
@@ -156,7 +156,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 825.9,
+      "latency_ms": 449.63000000000005,
       "passed": true,
       "open_matches": 0,
       "inputs": [
@@ -195,7 +195,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 515.48,
+      "latency_ms": 298.44,
       "passed": true,
       "open_matches": 0,
       "inputs": [
@@ -222,11 +222,11 @@
         },
         {
           "kind": "preview",
-          "text": "2 × Chicken Kathi Roll from Dosa Cafe 53 · ₹272 · about 37 min. Place this order?"
+          "text": "2 × Chicken Kathi Roll from Dosa Darbar 101 · ₹184 · about 40 min. Place this order?"
         },
         {
           "kind": "placed",
-          "text": "Order placed for ₹272. I’ll track it here."
+          "text": "Order placed for ₹184. I’ll track it here."
         }
       ],
       "usage": [
@@ -243,7 +243,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 835.12,
+      "latency_ms": 488.6,
       "passed": true,
       "open_matches": 0,
       "inputs": [
@@ -265,7 +265,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No open menu in Hyderabad lists Desserts for this search. I excluded dishes tagged with tree nut. Even the cheapest eligible alternative costs ₹184. Nothing was added. Your limit is ₹149. Start a new chat to change the request limit. What else should I check?"
+          "text": "No open menu in Hyderabad lists Desserts for this search. I excluded dishes tagged with tree nut. Even the cheapest eligible alternative costs ₹184. That’s ₹35 over your remaining budget. Nothing was added. Your limit is ₹149. Start a new chat to change the request limit. What else should I check?"
         },
         {
           "kind": "blocked",
@@ -282,7 +282,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 712.64,
+      "latency_ms": 286.13,
       "passed": true,
       "open_matches": 0,
       "inputs": [

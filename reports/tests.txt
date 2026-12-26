@@ -1,3 +1,15 @@
+test_affordable_quantity_keeps_the_original_food (tests.test_alternatives.Alternatives.test_affordable_quantity_keeps_the_original_food) ... ok
+test_changed_cart_invalidates_comparison (tests.test_alternatives.Alternatives.test_changed_cart_invalidates_comparison) ... ok
+test_compare_then_choose_only_from_the_offers (tests.test_alternatives.Alternatives.test_compare_then_choose_only_from_the_offers) ... ok
+test_comparison_must_not_start_a_new_order (tests.test_alternatives.Alternatives.test_comparison_must_not_start_a_new_order) ... ok
+test_course_change_only_after_opt_in (tests.test_alternatives.Alternatives.test_course_change_only_after_opt_in) ... ok
+test_distinct_related_offers_with_affordable_total (tests.test_alternatives.Alternatives.test_distinct_related_offers_with_affordable_total) ... ok
+test_fastest_means_a_displayed_dish (tests.test_alternatives.Alternatives.test_fastest_means_a_displayed_dish) ... ok
+test_in_stock_dishes_still_go_to_preview (tests.test_alternatives.Alternatives.test_in_stock_dishes_still_go_to_preview) ... ok
+test_missing_venue_cards_match_the_suggested_menu (tests.test_alternatives.Alternatives.test_missing_venue_cards_match_the_suggested_menu) ... ok
+test_modified_selection_does_not_buy_an_unrelated_dish (tests.test_alternatives.Alternatives.test_modified_selection_does_not_buy_an_unrelated_dish) ... ok
+test_quantity_retry_is_bound_to_offer_and_budget (tests.test_alternatives.Alternatives.test_quantity_retry_is_bound_to_offer_and_budget) ... ok
+test_shortfall_without_raising_the_cap (tests.test_alternatives.Alternatives.test_shortfall_without_raising_the_cap) ... ok
 test_floor_respects_allergy_and_diet (tests.test_availability.Evidence.test_floor_respects_allergy_and_diet) ... ok
 test_known_course_cannot_be_excused (tests.test_availability.Evidence.test_known_course_cannot_be_excused) ... ok
 test_known_venue_cannot_be_excused (tests.test_availability.Evidence.test_known_venue_cannot_be_excused) ... ok
@@ -229,18 +241,18 @@ test_unstructured (tests.test_provider.Provider.test_unstructured) ... ok
 test_validated_intersection (tests.test_provider.Provider.test_validated_intersection) ... ok
 
 ----------------------------------------------------------------------
-Ran 158 tests in 108.912s
+Ran 170 tests in 35.232s
 
 OK
 
-Twiggy Genie  http://127.0.0.1:9133
-MCP endpoint  http://127.0.0.1:9133/mcp
+Twiggy Genie  http://127.0.0.1:9141
+MCP endpoint  http://127.0.0.1:9141/mcp
 Press Ctrl+C to stop.
 
-INFO:     Started server process [19060]
+INFO:     Started server process [30288]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
-INFO:     Uvicorn running on http://127.0.0.1:9133 (Press CTRL+C to quit)
+INFO:     Uvicorn running on http://127.0.0.1:9141 (Press CTRL+C to quit)
 Static v1 catalogue audit only. No end-to-end tests or scores.
 120 restaurants, 3000 dishes. CSV, JSON, IDs and parent links verified.
 111 open. Closed IDs: R013, R026, R039, R052, R065, R078, R091, R104, R117
@@ -338,8 +350,8 @@ Smoke test passed. Synthetic order cancelled.
   ],
   "total_tool_calls": 149,
   "mean_tool_calls": 3.725,
-  "mean_ms": 662.0,
-  "p95_ms": 1710.15,
+  "mean_ms": 242.81,
+  "p95_ms": 355.58,
   "model_cost_usd": 0,
   "engines": {
     "local": 57

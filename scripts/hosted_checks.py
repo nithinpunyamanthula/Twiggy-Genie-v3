@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 import httpx
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tests.test_alternatives import Alternatives
 from tests.test_availability import MissingStock
 from tests.test_http import System
 from tests.test_journeys import Journeys
@@ -114,6 +115,16 @@ if __name__ == "__main__":
     ):
         parser.error("Provide a plain HTTPS origin for your own simulator")
     Hosted.base = args.base.rstrip("/")
-    suite = unittest.defaultTestLoader.loadTestsFromTestCase(Hosted)
+
+    class HostedAlternatives(Alternatives):
+        # Use the public server instead of starting the loopback fixture.
+        @classmethod
+        def setUpClass(cls):
+            cls.base = Hosted.base
+
+    suite = unittest.TestSuite(
+        unittest.defaultTestLoader.loadTestsFromTestCase(cls)
+        for cls in (Hosted, HostedAlternatives)
+    )
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     raise SystemExit(0 if result.wasSuccessful() else 1)

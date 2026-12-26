@@ -11,7 +11,7 @@ from .catalogue import combine
 from .client import Tools, session
 from .language import NO, YES, assisted, normalize, parse, servings
 from .models import Restrictions, CITIES
-from .recommend import pair, explain
+from .recommend import comparison_request, comparison_text, pair, explain
 
 ACTIVE = set()
 
@@ -20,7 +20,7 @@ def say(kind, text, **more):
     return {"kind": kind, "text": text, **more}
 
 
-def choice(rows):
+def choice(rows, *, distinct=False):
     seen = set()
     picks = []
     for d in rows:
@@ -29,6 +29,8 @@ def choice(rows):
             continue
         seen.add(key)
         picks.append(d)
+    if distinct:
+        return picks[:3]
     return (picks + [d for d in rows if d not in picks])[:3]
 
 
@@ -145,6 +147,44 @@ class Turn:
             excluded = ", ".join(f["allergens"]).replace("_", " ")
             message += f" I excluded dishes tagged with {excluded}."
 
+        # If the original food is available in a smaller quantity, keep the search
+        # intact. The button requests a new read-only search, never a smaller order.
+        unit_price = result.get("minimum_unit_price")
+        if (
+            not swapping
+            and source
+            and unit_price
+            and unit_price <= balance < unit_price * qty
+        ):
+            fits = balance // unit_price
+            unit = "serving" if fits == 1 else "servings"
+            prompt = f"Show matching options for {fits} {unit}"
+            self.state["retry"] = {
+                "prompt": normalize(prompt),
+                "version": cart["version"],
+                "filters": {**f, "quantity": fits},
+            }
+            total = unit_price * qty
+            return say(
+                "unavailable",
+                f"The lowest price for {label} is ₹{unit_price:,} each. "
+                f"{qty} servings cost ₹{total:,}, ₹{total - balance:,} over your remaining budget. "
+                f"Nothing was added. Show {fits} {unit} within ₹{balance:,} instead?",
+                code="NO_MATCH",
+                reason=cause,
+                quantity=qty,
+                dishes=[],
+                browse_action={"label": prompt, "prompt": prompt},
+                availability={
+                    "city": city,
+                    "field": source,
+                    "target": label,
+                    "remaining": balance,
+                    "requested_floor": unit_price,
+                    "alternative_floor": None,
+                },
+            )
+
         # Preserve hard filters while explicitly broadening the requested name or course.
         # These are read-only MCP searches. No description is returned by the catalogue.
         options, action, minimum = [], None, None
@@ -168,7 +208,7 @@ class Turn:
             base.update(
                 budget=balance,
                 quantity=qty,
-                sort_by="rating",
+                sort_by=f.get("sort_by", "price"),
                 restaurant_id=cart["items"][0]["restaurant_id"]
                 if cart["items"]
                 else "",
@@ -176,20 +216,24 @@ class Turn:
             )
             words = f.get("query", "").split()
             if not course and len(words) > 1:
-                related = await self.call("search_restaurants", query=words[0], **base)
+                # Leave room for different dishes after grouping portion variants.
+                related = await self.call(
+                    "search_restaurants", query=words[0], **{**base, "limit": 100}
+                )
                 if not related["ok"]:
                     return self.fail(related)
-                options = choice(related["dishes"])
+                options = choice(related["dishes"], distinct=True)
             if not options:
                 broad = await self.call("search_restaurants", **base)
                 if not broad["ok"]:
                     return self.fail(broad)
                 minimum = broad.get("minimum_unit_price")
                 if not course:
-                    options = choice(broad["dishes"])
+                    options = choice(broad["dishes"], distinct=True)
                 if cause == "VENUE_UNAVAILABLE":
                     near = venue_hint(label, broad.get("restaurants", []))
                     if near:
+                        options = choice(near["matching_dishes"], distinct=True)
                         message += f" A different restaurant, {near['name']} ({near['id']}), has matching dishes."
                         action = {
                             "label": f"View {near['name']} menu",
@@ -199,7 +243,16 @@ class Turn:
         question = "Which other dish should I check?"
         if options:
             explain(options, f, balance)
-            self.state.update(picks=options, filters={**terms(f), "quantity": qty})
+            self.state.update(
+                picks=options,
+                filters={**terms(f), "quantity": qty},
+                version=cart["version"],
+            )
+            if len(options) > 1 and not action:
+                action = {
+                    "label": "Compare price and delivery",
+                    "prompt": "Show price and delivery comparison",
+                }
             if qty > 1:
                 question = f"Which alternative would you like for {qty} servings within ₹{balance:,}?"
             else:
@@ -212,6 +265,9 @@ class Turn:
                 message += (
                     f" Even the cheapest eligible alternative costs ₹{minimum:,}."
                 )
+            message += (
+                f" That’s ₹{minimum * qty - balance:,} over your remaining budget."
+            )
             if fits:
                 unit = "serving" if fits == 1 else "servings"
                 question = f"Your ₹{balance:,} cap covers at most {fits} {unit}. Which dish and serving count should I check?"
@@ -411,6 +467,32 @@ class Turn:
                 "clarify",
                 f"Your delivery city is {c['city']}. Would you like to change it in Preferences?",
             )
+        picks = self.state.get("picks", [])
+        if picks and self.state.get("version") != c["version"]:
+            limits = terms(self.state.get("filters", {}))
+            self.state.clear()
+            self.state["waiting"] = limits
+            return say(
+                "blocked",
+                "Your cart changed. Please request fresh options.",
+                code="STALE",
+            )
+        comparison = comparison_request(t)
+        if comparison:
+            if not picks:
+                return say("clarify", "Which dishes would you like me to compare?")
+            metric, selecting = comparison
+            if not selecting:
+                count = self.state["filters"].get("quantity", 1)
+                return say(
+                    "options",
+                    comparison_text(picks, count, metric),
+                    dishes=picks,
+                    quantity=count,
+                )
+            # Route the selected ID through the same checks as a clicked dish card.
+            selected = min(picks, key=lambda d: d[metric])
+            t = "add " + selected["id"].lower()
         if t in ("add both", "add the pair", "add the combo"):
             bundle = self.state.get("pair")
             if not bundle or self.state.get("version") != c["version"]:
@@ -490,15 +572,25 @@ class Turn:
                     "Your last order no longer matches this menu or profile. Would you like other options?",
                 )
             self.state.clear()
-            self.state.update(picks=picks, filters=rules)
+            self.state.update(picks=picks, filters=rules, version=c["version"])
             return say(
                 "options",
                 "These dishes from your last order still match your profile. Which one would you like?",
                 dishes=picks,
             )
-        f, error = parse(t)
-        if error:
-            return say("clarify", error)
+        retry = self.state.pop("retry", None)
+        retrying = bool(re.fullmatch(r"show matching options for [0-9]+ servings?", t))
+        if retrying:
+            if not retry or retry["prompt"] != t or retry["version"] != c["version"]:
+                return say(
+                    "clarify",
+                    "That offer has changed. Which dish should I check again?",
+                )
+            f = retry["filters"]
+        else:
+            f, error = parse(t)
+            if error:
+                return say("clarify", error)
         previous = self.state.get("filters", {})
         prior = self.state.get("waiting") or previous
         self.state.pop("pair", None)
@@ -521,7 +613,7 @@ class Turn:
                     "That dish doesn’t match your profile or filters. What else should I check?",
                 )
             self.state.clear()
-            self.state.update(picks=result["dishes"], filters=f)
+            self.state.update(picks=result["dishes"], filters=f, version=c["version"])
             return say("options", "Would you like this dish?", dishes=result["dishes"])
         named = [
             d
@@ -717,10 +809,10 @@ class Turn:
                 f["restaurant_id"] = target["restaurant_id"]
             if not set(f) - {"quantity", "restaurant_id", *terms(f)}:
                 return say("clarify", "What should I replace it with?")
-        picks = self.state.get("picks", [])
         ordinals = {"first": 0, "second": 1, "third": 2, "1": 0, "2": 1, "3": 2}
         match = re.fullmatch(
-            r"(?:(?:add|order|choose|take|the|i want) )*(first|second|third|[123])(?: one)?",
+            r"(?:please )?(?:(?:add|order|choose|take|pick|i'll take|i want|go with) )?"
+            r"(?:the )?(first|second|third|[123])(?: one| option)?(?: please)?",
             t,
         )
         if match:
@@ -728,6 +820,20 @@ class Turn:
             if idx >= len(picks):
                 return say("clarify", "Which dish would you like?")
             f["dish_id"] = picks[idx]["id"]
+        elif not swapping and re.search(
+            r"\b(?:cheapest|fastest|quickest|first|second|third) (?:one|option)\b", t
+        ):
+            # An unrecognized qualifier must never turn a reference into a
+            # catalogue-wide purchase. Keep the new restrictions for the next turn.
+            self.state.clear()
+            self.state["waiting"] = {
+                **terms(f),
+                "quantity": f.get("quantity", previous.get("quantity", 1)),
+            }
+            return say(
+                "clarify",
+                "I need to recheck the choices with those changes. Which dish should I search for?",
+            )
         if f.get("dish_id") and not swapping:
             if set(f) - {"dish_id", "quantity", *terms(f)}:
                 selection = await self.call("search_restaurants", **f)
@@ -760,6 +866,7 @@ class Turn:
         if (
             not swapping
             and not combo
+            and not retrying
             and not f.get("dish_id")
             and not f.get("restaurant_id")
         ):
@@ -805,6 +912,9 @@ class Turn:
                 Restrictions(**terms(prior)), Restrictions(**terms(f))
             )
             f = {**prior, **f, **restrictions.model_dump(exclude_none=True)}
+        other_options = t.startswith("show other options")
+        if retrying or other_options:
+            f.setdefault("sort_by", "price")
         if (
             not combo
             and not (set(f) - {"quantity", "allergens", "budget", "max_eta", "diet"})
@@ -907,9 +1017,9 @@ class Turn:
         if not rows:
             return await self.no_match(f, c, balance, result, swapping)
         if not swapping and (refining or model_choice or browse):
-            options = choice(rows) if "menu" not in t else rows
+            options = choice(rows, distinct=other_options) if "menu" not in t else rows
             explain(options, f, balance)
-            self.state.update(picks=options, filters=f)
+            self.state.update(picks=options, filters=f, version=c["version"])
             self.state.pop("waiting", None)
             return say(
                 "options",

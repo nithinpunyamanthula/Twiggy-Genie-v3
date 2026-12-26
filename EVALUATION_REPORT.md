@@ -11,11 +11,11 @@ The unchanged strict benchmark records **34 of 40 successes (85%)**. Six additio
 | Detected violations / execution errors | 0 / 0 | 0 / 0 |
 | MCP calls in all scenarios | 147 | 149 |
 | Mean calls per scenario | 3.675 | 3.725 |
-| Mean streamed chat time per scenario | 277.15 ms | 662.00 ms |
-| P95 | 440.28 ms | 1,710.15 ms |
+| Mean streamed chat time per scenario | 277.15 ms | 242.81 ms |
+| P95 | 440.28 ms | 355.58 ms |
 | External model tokens / charges | 0 / $0 | 0 / $0 |
 | Additional recovery checks | 6/6 | 6/6 |
-| Automated Python tests | 26/26 | 158/158 |
+| Automated Python tests | 26/26 | 170/170 |
 
 These are individual loopback runs on Windows with CPython 3.12.8, SQLite and Gemini disabled. Hardware load and streaming cadence affect timing. The change in measured time is not a model speed comparison. P95 is the 38th sorted duration. The evaluator sums completed chat requests including the separate yes turns, excluding account creation and out-of-band assertions. No external LLM calls occurred. Hardware and hosting costs are outside this measure. With Gemini enabled, usage metadata is recorded per turn when returned. Unavailable dollar costs remain null.
 
@@ -39,6 +39,20 @@ The two automatic requests took 5.80 and 1.19 seconds. Direct CPU requests retur
 On 24 December, [the earlier deployment](reports/hosted-discovery-before-isolation.json) automatically switched to CPU for both rice searches. Later GPU initialization failed after CPU work in the same process. The 25 December deployment moved CPU inference to a separate process. The earlier run is retained as evidence of live fallback and is excluded from the final totals.
 
 The [search tests](tests/test_discovery.py) also cover a slow GPU job, quota errors, invalid scores, worker restarts, missing weights, portion selection and empty candidate sets. The [real-model checks](scripts/check_discovery.py) run separately from the ordering benchmark and require the model locally or access to the public Space.
+
+## Ordering improvements
+
+The 26 December run used the original data and scorer. It kept all 34 prior successes and changed the choices shown when an exact order could not be filled. The [previous results](https://github.com/nithinpunyamanthula/Twiggy-Genie-v3/blob/4f9f059b7409051e7a3cb871783d418974527af2/reports/eval.json) and [new results](reports/eval.json) record the suggested dish IDs. The prices below use the [supplied catalogue](data/dishes.json).
+
+| Request | Previous behavior | Current behavior |
+|---|---|---|
+| Chicken biryani for two in Delhi | Three cards included two chicken rolls. The least expensive displayed pair cost ₹340. | Two distinct chicken options. The least expensive pair costs ₹184. |
+| Chicken biryani for two in Pune | The lowest displayed total was ₹272. | The lowest displayed total is ₹184. |
+| Unknown restaurant with a similar branch number | The suggested venue and the three dishes came from different restaurants. | The cards belong to the suggested venue. The customer must choose a dish. |
+| Dessert below ₹150 in Mumbai | After the customer opted into other courses, the cheapest displayed option cost ₹136. | The customer can see a ₹114 option and the ₹149 cap still applies. |
+| Ten servings in Pune or a dessert below ₹150 in Hyderabad | The customer had to calculate the difference from the lowest alternative price. | The reply shows the shortfall of ₹520 or ₹35, respectively. Neither request changes the spending limit. |
+
+The [12 additional tests](tests/test_alternatives.py) cover comparisons, changed carts, explicit choices, opt-in quantity changes and replies to the same chicken biryani request in three cities that stock it. Comparing prices and delivery times uses the displayed dishes in their existing order. A selection opens a preview. These follow-ups do not earn credit on the original request.
 
 ## Investigating the misses
 
@@ -68,6 +82,6 @@ The [supplemental check](scripts/availability_eval.py) accounts for **40/40 scen
 Run `VERIFY.bat`, or `python launcher.py --verify` for a noninteractive terminal. Temporary databases are discarded. Outputs go to `runtime/latest-eval.json`, `runtime/recovery.json`, `runtime/availability.json` and `runtime/inventory.json`. The checked-in files capture a completed run.
 
 - [Windows intake](reports/baseline-windows.json), [final per-case calls, replies, timings and failures](reports/eval.json), [independent follow-ups](reports/recovery.json), [catalogue audit](reports/catalogue.json). The historical `reports/initial.json` predates this work.
-- [Full Windows verification](reports/tests.txt) covers 26 original tests, 60 phrase cases, 32 additional HTTP journeys, 11 mocked-provider tests, 12 inventory and browsing tests and 17 search and worker tests. Browser and Inspector checks run separately.
+- [Full Windows verification](reports/tests.txt) covers 26 original tests, 60 phrase cases, 32 additional HTTP journeys, 11 mocked-provider tests, 12 inventory and browsing tests, 17 search and worker tests and 12 alternative-order tests. Browser and Inspector checks run separately.
 - [Inspector 2.20.0](reports/inspector.json) captured eight schemas and D0001. [Chrome](reports/browser.txt) exercised real UI paths against Compose. [Docker](reports/docker.txt) verified restart persistence, container user, serving files and SDK smoke.
 - The strict script SHA-256 is `65d7a8c86bdb37bd85e8a3f38ac0779a0bde346b29732bf072d58c2a5991517e`. Original tests, strict scorer and recovery criteria remain unchanged.

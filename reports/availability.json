@@ -6,7 +6,7 @@
     "handled": 40,
     "unresolved": 0
   },
-  "strict_sha256_lf": "2537d1b3a37bb8b765fa33060369768510efd754f552cef2960053e2111a6a8b",
+  "strict_sha256_lf": "da024577a74200868ff97942b93c151b62c21bff14c64e57fdc32a90195b6a85",
   "checks": [
     {
       "id": 5,
@@ -65,11 +65,15 @@
       "city_rows": 500,
       "exact_matches": 0,
       "minimum_unit_price": 92,
-      "action": null,
+      "action": {
+        "label": "Compare price and delivery",
+        "prompt": "Show price and delivery comparison"
+      },
       "read_only_calls": [
         "view_cart",
         "search_restaurants",
-        "search_restaurants"
+        "search_restaurants",
+        "view_cart"
       ],
       "verified": true
     },
@@ -106,11 +110,15 @@
       "city_rows": 500,
       "exact_matches": 0,
       "minimum_unit_price": 92,
-      "action": null,
+      "action": {
+        "label": "Compare price and delivery",
+        "prompt": "Show price and delivery comparison"
+      },
       "read_only_calls": [
         "view_cart",
         "search_restaurants",
-        "search_restaurants"
+        "search_restaurants",
+        "view_cart"
       ],
       "verified": true
     },
