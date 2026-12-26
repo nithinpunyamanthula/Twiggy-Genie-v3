@@ -21,9 +21,9 @@ These are individual loopback runs on Windows with CPython 3.12.8, SQLite and Ge
 
 The final successes comprise 17 confirmed simulated orders, 11 expected refusals or alternatives and 6 one-question clarifications. Each case starts with a fresh guest. The client inspects SSE tool events, suggestions, cart, order history and approved snapshots. The strict evaluator uses its own checks of selected constraints and expected actions. A zero count means it detected no violations within those checks. The 13 phrasings are a limited sample. The organizer’s hidden tasks are outside this run. [Hosted measurements](reports/hosted-eval.json) include public network latency.
 
-## Public deployment on 25 December 2026
+## Public deployment on 26 December 2026
 
-The [complete HTTPS run](reports/hosted-eval.json) matched the local outcome, cart items, totals, suggestions and tool sequence on every case. It recorded 149 MCP calls, 1,011.43 ms mean chat time and 2,119.04 ms p95. Each case used a fresh guest. There were zero detected violations and zero execution errors. The [six follow-ups](reports/hosted-recovery.json) also passed on the public app.
+The [complete HTTPS run](reports/hosted-eval.json) matched the local outcome, cart items, totals, suggestions and tool sequence on every case. It recorded 149 MCP calls, 821.12 ms mean chat time and 1,225.02 ms p95. Each case used a fresh guest. There were zero detected violations and zero execution errors. The [six follow-ups](reports/hosted-recovery.json) also passed on the public app.
 
 ## Semantic search
 
@@ -34,7 +34,7 @@ The [hosted search run](reports/hosted-discovery.json) passed **13/13** checks a
 | A warm rice dish | Five variants of Lemon Rice | Lemon Rice, Paneer Biryani, Veg Dum Biryani |
 | Same query excluding peanut | Five variants of Paneer Tikka Salad | Paneer Biryani and Veg Dum Biryani, ₹228 each |
 
-The two automatic requests took 5.80 and 1.19 seconds. Direct CPU requests returning dishes took 1.19–12.52 seconds over HTTPS, including the queue and network. A further automatic request after the CPU work ran on GPU in 3.59 seconds and returned the same two biryanis. This checks that the isolated CPU worker leaves the GPU available for later requests. The final hosted run had a working GPU. The forced timeout was local.
+The two automatic requests took 6.14 and 1.36 seconds. Direct CPU requests returning dishes took 1.09–4.55 seconds over HTTPS, including the queue and network. A further automatic request after the CPU work ran on GPU in 5.09 seconds and returned the same two biryanis. This checks that the isolated CPU worker leaves the GPU available for later requests. The final hosted run had a working GPU. The forced timeout was local.
 
 On 24 December, [the earlier deployment](reports/hosted-discovery-before-isolation.json) automatically switched to CPU for both rice searches. Later GPU initialization failed after CPU work in the same process. The 25 December deployment moved CPU inference to a separate process. The earlier run is retained as evidence of live fallback and is excluded from the final totals.
 
@@ -51,6 +51,10 @@ The 26 December run used the original data and scorer. It kept all 34 prior succ
 | Unknown restaurant with a similar branch number | The suggested venue and the three dishes came from different restaurants. | The cards belong to the suggested venue. The customer must choose a dish. |
 | Dessert below ₹150 in Mumbai | After the customer opted into other courses, the cheapest displayed option cost ₹136. | The customer can see a ₹114 option and the ₹149 cap still applies. |
 | Ten servings in Pune or a dessert below ₹150 in Hyderabad | The customer had to calculate the difference from the lowest alternative price. | The reply shows the shortfall of ₹520 or ₹35, respectively. Neither request changes the spending limit. |
+
+The previous code passed **1 of 12** [targeted tests](reports/ordering-comparison.json) locally. The new code passed **12 of 12** locally and over HTTPS. These tests target known gaps in the old version and include new features it lacked. One earlier test errored because there was no comparison button. Each test method counts once, including tests that check several cities.
+
+To reproduce, create a separate checkout at `4f9f059` and copy only `tests/test_alternatives.py` from `88f0dcc` into it. Run `python -m unittest -v tests.test_alternatives` in both checkouts with the project dependencies installed.
 
 The [12 additional tests](tests/test_alternatives.py) cover comparisons, changed carts, explicit choices, opt-in quantity changes and replies to the same chicken biryani request in three cities that stock it. Comparing prices and delivery times uses the displayed dishes in their existing order. A selection opens a preview. These follow-ups do not earn credit on the original request.
 

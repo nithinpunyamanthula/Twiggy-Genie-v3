@@ -57,22 +57,22 @@ Each request creates an isolated guest and returns `{"token":"…"}`. Use `Autho
 
 `search_restaurants` · `get_menu` · `add_to_cart` · `view_cart` · `preview_order` · `place_order` · `track_order` · `cancel_order`
 
-## Hosted verification · 25 December 2026
+## Hosted verification · 26 December 2026
 
-[Live source revision](https://github.com/nithinpunyamanthula/Twiggy-Genie-v3/tree/1726ae019fc8ce1fdb7cfc4b24c6fa9eddf37b75) · [Space revision](https://huggingface.co/spaces/nithinpunyamanthula/Twiggy-Genie-v3/commit/6442b1aba1ba8363113a35b43e67acf4e92aaac0) · [Reproduction steps](DEPLOYMENT.md#hugging-face-spaces)
+[Live source revision](https://github.com/nithinpunyamanthula/Twiggy-Genie-v3/tree/88f0dcce42f9f53032c52ec4c994b968818dd269) · [Space revision](https://huggingface.co/spaces/nithinpunyamanthula/Twiggy-Genie-v3/commit/37ec4f0dec01ea80ffa32ea8727dded09afcb844) · [Reproduction steps](DEPLOYMENT.md#hugging-face-spaces)
 
 | Check against the public HTTPS origin | Observed result |
 |---|---|
 | [Strict evaluation](reports/hosted-eval.json) | 34/40 (85%), 0 detected violations, 0 execution errors |
-| Calls, latency and model cost | 149 MCP calls, 3.725 per case. Mean chat time 1,011.43 ms, p95 2,119.04 ms. External model cost $0. |
+| Calls, latency and model cost | 149 MCP calls, 3.725 per case. Mean chat time 821.12 ms, p95 1,225.02 ms. External model cost $0. |
 | [Availability audit](reports/hosted-availability.json) | 40/40 accounted for. 34 strict successes and 6 verified absences. Browsing left profiles, carts and orders unchanged. |
 | [Recovery checks](reports/hosted-recovery.json) | 6/6 passed separately. Cases 5, 6, 15, 20, 29 and 34 remain strict misses. |
 | [MCP Inspector](reports/hosted-inspector.json) | 8 typed tools listed, one real cart addition verified through REST |
-| [Integration suite](reports/hosted-checks.txt) | 24/24 including browsing alternatives, login, per-user isolation, injected menus, double approval and streamed delivery |
+| [Integration suite](reports/hosted-checks.txt) | 36/36 including [12 checks for alternative orders](reports/ordering-comparison.json), login, per-user isolation, injected menus, double approval and streamed delivery |
 | [Semantic search](reports/hosted-discovery.json) | 13/13 checks. Both GPU queries returned the same dishes in the same order on CPU. A further GPU search passed after the CPU tests. |
 | Guest browser on 23 December | A dessert under ₹150 had no match in Hyderabad. In a fresh chat, seven servings exceeded ₹500. Browsing alternatives left the cart empty. Choosing one produced a two-serving ₹462 preview that was cleared without ordering. |
 
-Hosted timings include the network. Local DNS resolution failed during the integration and Inspector checks. The retries used a public DNS answer cached in the test clients with HTTPS certificate verification enabled.
+Hosted timings include the network. The public run matched local dish IDs, cart totals, suggested alternatives and tool sequences on all 40 requests.
 
 ## Search the menu by description
 

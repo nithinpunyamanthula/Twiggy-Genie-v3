@@ -1,7 +1,7 @@
 {
-  "date_ist": "2026-12-25",
-  "source_commit": "1726ae019fc8ce1fdb7cfc4b24c6fa9eddf37b75",
-  "space_revision": "6442b1aba1ba8363113a35b43e67acf4e92aaac0",
+  "date_ist": "2026-12-26",
+  "source_commit": "88f0dcce42f9f53032c52ec4c994b968818dd269",
+  "space_revision": "37ec4f0dec01ea80ffa32ea8727dded09afcb844",
   "origin": "https://nithinpunyamanthula-twiggy-genie-v3.hf.space",
   "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
   "passed": 13,
@@ -24,7 +24,7 @@
         "Paneer Biryani",
         "Veg Dum Biryani"
       ],
-      "ms": 5797.0
+      "ms": 6140.0
     },
     {
       "route": "discover",
@@ -44,7 +44,7 @@
         "Paneer Biryani",
         "Veg Dum Biryani"
       ],
-      "ms": 1188.0
+      "ms": 1360.0
     },
     {
       "route": "discover_cpu",
@@ -64,7 +64,7 @@
         "Paneer Biryani",
         "Veg Dum Biryani"
       ],
-      "ms": 4484.0
+      "ms": 4547.0
     },
     {
       "route": "discover_cpu",
@@ -84,7 +84,7 @@
         "Paneer Biryani",
         "Veg Dum Biryani"
       ],
-      "ms": 1187.0
+      "ms": 1421.0
     },
     {
       "route": "discover_cpu",
@@ -102,7 +102,7 @@
         "Paneer Biryani",
         "Veg Dum Biryani"
       ],
-      "ms": 2282.0
+      "ms": 1172.0
     },
     {
       "route": "discover_cpu",
@@ -122,7 +122,7 @@
         "Chilli Paneer",
         "Kadai Paneer"
       ],
-      "ms": 11375.0
+      "ms": 1219.0
     },
     {
       "route": "discover_cpu",
@@ -138,7 +138,7 @@
       "families": [
         "Idli Sambar"
       ],
-      "ms": 12422.0
+      "ms": 1234.0
     },
     {
       "route": "discover_cpu",
@@ -154,7 +154,7 @@
       "families": [
         "Veg Dum Biryani"
       ],
-      "ms": 12437.0
+      "ms": 1297.0
     },
     {
       "route": "discover_cpu",
@@ -176,7 +176,7 @@
         "Gulab Jamun",
         "Fruit Custard"
       ],
-      "ms": 12453.0
+      "ms": 1094.0
     },
     {
       "route": "discover_cpu",
@@ -194,7 +194,7 @@
         "Masala Dosa",
         "Mysore Masala Dosa"
       ],
-      "ms": 12516.0
+      "ms": 1172.0
     },
     {
       "route": "discover_cpu",
@@ -212,7 +212,7 @@
         "Quinoa Salad",
         "Paneer Tikka Salad"
       ],
-      "ms": 12031.0
+      "ms": 1141.0
     },
     {
       "route": "discover_cpu",
@@ -224,7 +224,7 @@
       "backend": "No eligible match for this description and these filters.",
       "ids": [],
       "families": [],
-      "ms": 12672.0
+      "ms": 1171.0
     },
     {
       "route": "discover_cpu",
@@ -236,7 +236,7 @@
       "backend": "No eligible match for this description and these filters.",
       "ids": [],
       "families": [],
-      "ms": 12469.0
+      "ms": 1313.0
     }
   ],
   "automatic_recheck_after_cpu": {
@@ -256,6 +256,6 @@
       "Paneer Biryani",
       "Veg Dum Biryani"
     ],
-    "ms": 3594.0
+    "ms": 5094.0
   }
 }

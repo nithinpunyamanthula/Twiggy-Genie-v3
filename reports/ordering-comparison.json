@@ -1,0 +1,159 @@
+{
+  "date_ist": "2026-12-26",
+  "scope": "Targeted follow-ups and comparisons. Separate from the unchanged 40 original requests.",
+  "baseline": "4f9f059b7409051e7a3cb871783d418974527af2",
+  "source": "88f0dcce42f9f53032c52ec4c994b968818dd269",
+  "space_revision": "37ec4f0dec01ea80ffa32ea8727dded09afcb844",
+  "test_file": "tests/test_alternatives.py",
+  "test_sha256": "18f83867514a121b9b0c807af3ae5861240d7dd25660279a94cd3451822f78b7",
+  "method": "Ran this test file on an isolated checkout of each version with separate disposable accounts. The previous version lacked the comparison button, so one test errored while reading its prompt. Count each test method once, including methods with multiple cities.",
+  "tests": [
+    {
+      "test": "test_distinct_related_offers_with_affordable_total",
+      "previous": "fail",
+      "local": "pass",
+      "hosted": "pass"
+    },
+    {
+      "test": "test_compare_then_choose_only_from_the_offers",
+      "previous": "error",
+      "local": "pass",
+      "hosted": "pass"
+    },
+    {
+      "test": "test_fastest_means_a_displayed_dish",
+      "previous": "fail",
+      "local": "pass",
+      "hosted": "pass"
+    },
+    {
+      "test": "test_comparison_must_not_start_a_new_order",
+      "previous": "fail",
+      "local": "pass",
+      "hosted": "pass"
+    },
+    {
+      "test": "test_affordable_quantity_keeps_the_original_food",
+      "previous": "fail",
+      "local": "pass",
+      "hosted": "pass"
+    },
+    {
+      "test": "test_missing_venue_cards_match_the_suggested_menu",
+      "previous": "fail",
+      "local": "pass",
+      "hosted": "pass"
+    },
+    {
+      "test": "test_course_change_only_after_opt_in",
+      "previous": "fail",
+      "local": "pass",
+      "hosted": "pass"
+    },
+    {
+      "test": "test_shortfall_without_raising_the_cap",
+      "previous": "fail",
+      "local": "pass",
+      "hosted": "pass"
+    },
+    {
+      "test": "test_changed_cart_invalidates_comparison",
+      "previous": "fail",
+      "local": "pass",
+      "hosted": "pass"
+    },
+    {
+      "test": "test_modified_selection_does_not_buy_an_unrelated_dish",
+      "previous": "fail",
+      "local": "pass",
+      "hosted": "pass"
+    },
+    {
+      "test": "test_quantity_retry_is_bound_to_offer_and_budget",
+      "previous": "fail",
+      "local": "pass",
+      "hosted": "pass"
+    },
+    {
+      "test": "test_in_stock_dishes_still_go_to_preview",
+      "previous": "pass",
+      "local": "pass",
+      "hosted": "pass"
+    }
+  ],
+  "offers": [
+    {
+      "case": 15,
+      "city": "Delhi",
+      "quantity": 2,
+      "previous": [
+        {
+          "id": "D1706",
+          "name": "Chicken Kathi Roll",
+          "total_inr": 342
+        },
+        {
+          "id": "D1259",
+          "name": "Kung Pao Chicken (Regular)",
+          "total_inr": 456
+        },
+        {
+          "id": "D1104",
+          "name": "Chicken Kathi Roll",
+          "total_inr": 340
+        }
+      ],
+      "current": [
+        {
+          "id": "D0516",
+          "name": "Chicken Kathi Roll (Special)",
+          "total_inr": 184
+        },
+        {
+          "id": "D0069",
+          "name": "Kung Pao Chicken (Special)",
+          "total_inr": 368
+        }
+      ]
+    },
+    {
+      "case": 29,
+      "city": "Pune",
+      "quantity": 2,
+      "previous": [
+        {
+          "id": "D1301",
+          "name": "Chicken Kathi Roll",
+          "total_inr": 272
+        },
+        {
+          "id": "D0418",
+          "name": "Butter Chicken (Regular)",
+          "total_inr": 456
+        },
+        {
+          "id": "D1459",
+          "name": "Kung Pao Chicken (Combo)",
+          "total_inr": 462
+        }
+      ],
+      "current": [
+        {
+          "id": "D2504",
+          "name": "Chicken Kathi Roll",
+          "total_inr": 184
+        },
+        {
+          "id": "D0418",
+          "name": "Butter Chicken (Regular)",
+          "total_inr": 456
+        },
+        {
+          "id": "D2069",
+          "name": "Kung Pao Chicken (Large)",
+          "total_inr": 456
+        }
+      ]
+    }
+  ]
+}

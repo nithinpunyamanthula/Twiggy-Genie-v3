@@ -17,8 +17,8 @@
     ],
     "total_tool_calls": 149,
     "mean_tool_calls": 3.725,
-    "mean_ms": 1011.43,
-    "p95_ms": 2119.04,
+    "mean_ms": 821.12,
+    "p95_ms": 1225.02,
     "model_cost_usd": 0,
     "engines": {
       "local": 57
@@ -54,7 +54,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1130.08,
+      "latency_ms": 1084.8600000000001,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -94,7 +94,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1079.9099999999999,
+      "latency_ms": 1235.32,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -125,13 +125,13 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 950.35,
+      "latency_ms": 649.64,
       "success": true,
       "violations": [],
       "suggestions": [
-        "D2238",
-        "D0291",
-        "D0744"
+        "D2989",
+        "D1027",
+        "D2083"
       ],
       "initial": "unavailable",
       "items": [],
@@ -155,7 +155,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 770.86,
+      "latency_ms": 451.26,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -175,7 +175,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No open menu in Pune lists paneer biryani for this search. Even the cheapest eligible alternative costs ₹920 for 10 servings at ₹92 each. Nothing was added. Your ₹400 cap covers at most 4 servings. Which dish and serving count should I check?"
+          "text": "No open menu in Pune lists paneer biryani for this search. Even the cheapest eligible alternative costs ₹920 for 10 servings at ₹92 each. That’s ₹520 over your remaining budget. Nothing was added. Your ₹400 cap covers at most 4 servings. Which dish and serving count should I check?"
         }
       ],
       "usage": [
@@ -184,7 +184,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 770.26,
+      "latency_ms": 757.18,
       "success": false,
       "violations": [],
       "suggestions": [],
@@ -212,13 +212,13 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 840.6,
+      "latency_ms": 687.21,
       "success": false,
       "violations": [],
       "suggestions": [
-        "D2106",
-        "D2556",
-        "D1066"
+        "D0169",
+        "D0172",
+        "D0153"
       ],
       "initial": "unavailable",
       "items": [],
@@ -254,7 +254,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1054.82,
+      "latency_ms": 1037.38,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -294,7 +294,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1138.68,
+      "latency_ms": 1039.24,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -334,7 +334,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1038.91,
+      "latency_ms": 1047.47,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -364,7 +364,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 661.29,
+      "latency_ms": 624.24,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -390,7 +390,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 432.77,
+      "latency_ms": 429.87,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -419,13 +419,13 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 670.75,
+      "latency_ms": 640.85,
       "success": true,
       "violations": [],
       "suggestions": [
-        "D2238",
-        "D0744",
-        "D0430"
+        "D2989",
+        "D1027",
+        "D2083"
       ],
       "initial": "unavailable",
       "items": [],
@@ -461,7 +461,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1032.17,
+      "latency_ms": 1027.22,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -501,7 +501,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1077.6200000000001,
+      "latency_ms": 1050.48,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -531,13 +531,12 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 599.46,
+      "latency_ms": 635.11,
       "success": false,
       "violations": [],
       "suggestions": [
-        "D1706",
-        "D1259",
-        "D1104"
+        "D0516",
+        "D0069"
       ],
       "initial": "unavailable",
       "items": [],
@@ -573,7 +572,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1133.06,
+      "latency_ms": 1083.81,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -603,7 +602,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 873.11,
+      "latency_ms": 612.3,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -629,7 +628,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 486.98,
+      "latency_ms": 428.7,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -658,13 +657,13 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 680.67,
+      "latency_ms": 632.41,
       "success": true,
       "violations": [],
       "suggestions": [
-        "D2106",
         "D2718",
-        "D2556"
+        "D2721",
+        "D2712"
       ],
       "initial": "unavailable",
       "items": [],
@@ -690,7 +689,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 714.3,
+      "latency_ms": 602.96,
       "success": false,
       "violations": [],
       "suggestions": [],
@@ -728,7 +727,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1149.63,
+      "latency_ms": 1021.47,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -768,7 +767,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1066.28,
+      "latency_ms": 1082.98,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -808,7 +807,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1139.43,
+      "latency_ms": 1078.77,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -838,7 +837,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 683.52,
+      "latency_ms": 665.69,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -864,7 +863,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 446.89,
+      "latency_ms": 564.48,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -893,13 +892,13 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 725.05,
+      "latency_ms": 682.53,
       "success": true,
       "violations": [],
       "suggestions": [
-        "D1229",
-        "D2134",
-        "D1677"
+        "D0178",
+        "D0195",
+        "D1228"
       ],
       "initial": "unavailable",
       "items": [],
@@ -935,7 +934,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1060.44,
+      "latency_ms": 1063.1100000000001,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -975,7 +974,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1116.59,
+      "latency_ms": 1225.02,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1005,13 +1004,13 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 666.37,
+      "latency_ms": 573.17,
       "success": false,
       "violations": [],
       "suggestions": [
-        "D1301",
+        "D2504",
         "D0418",
-        "D1459"
+        "D2069"
       ],
       "initial": "unavailable",
       "items": [],
@@ -1047,7 +1046,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1108.37,
+      "latency_ms": 1104.19,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1077,7 +1076,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 625.3,
+      "latency_ms": 644.25,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1103,7 +1102,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 2119.04,
+      "latency_ms": 528.56,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1132,13 +1131,13 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 2208.64,
+      "latency_ms": 634.7,
       "success": true,
       "violations": [],
       "suggestions": [
-        "D1703",
         "D0522",
-        "D1267"
+        "D0505",
+        "D2307"
       ],
       "initial": "unavailable",
       "items": [],
@@ -1155,7 +1154,7 @@
       "turns": [
         {
           "kind": "unavailable",
-          "text": "No open menu in Hyderabad lists Desserts for this search. I excluded dishes tagged with tree nut. Even the cheapest eligible alternative costs ₹184. Nothing was added. Your limit is ₹149. Start a new chat to change the request limit. What else should I check?"
+          "text": "No open menu in Hyderabad lists Desserts for this search. I excluded dishes tagged with tree nut. Even the cheapest eligible alternative costs ₹184. That’s ₹35 over your remaining budget. Nothing was added. Your limit is ₹149. Start a new chat to change the request limit. What else should I check?"
         }
       ],
       "usage": [
@@ -1164,7 +1163,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 716.51,
+      "latency_ms": 845.71,
       "success": false,
       "violations": [],
       "suggestions": [],
@@ -1202,7 +1201,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1291.58,
+      "latency_ms": 1428.1799999999998,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1242,7 +1241,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1644.92,
+      "latency_ms": 1167.53,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1282,7 +1281,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 1410.75,
+      "latency_ms": 1033.77,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1312,7 +1311,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 746.69,
+      "latency_ms": 629.81,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1338,7 +1337,7 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 786.17,
+      "latency_ms": 430.34,
       "success": true,
       "violations": [],
       "suggestions": [],
@@ -1367,13 +1366,13 @@
           "cost_usd": 0
         }
       ],
-      "latency_ms": 2608.32,
+      "latency_ms": 683.17,
       "success": true,
       "violations": [],
       "suggestions": [
-        "D2497",
-        "D0398",
-        "D2329"
+        "D0831",
+        "D0842",
+        "D0827"
       ],
       "initial": "unavailable",
       "items": [],

@@ -22,8 +22,20 @@ test_stale_group_update (__main__.Hosted.test_stale_group_update) ... ok
 test_streamed_delivery (__main__.Hosted.test_streamed_delivery) ... ok
 test_telugu_order_and_edit (__main__.Hosted.test_telugu_order_and_edit) ... ok
 test_unseen_rain_request (__main__.Hosted.test_unseen_rain_request) ... ok
+test_affordable_quantity_keeps_the_original_food (__main__.HostedAlternatives.test_affordable_quantity_keeps_the_original_food) ... ok
+test_changed_cart_invalidates_comparison (__main__.HostedAlternatives.test_changed_cart_invalidates_comparison) ... ok
+test_compare_then_choose_only_from_the_offers (__main__.HostedAlternatives.test_compare_then_choose_only_from_the_offers) ... ok
+test_comparison_must_not_start_a_new_order (__main__.HostedAlternatives.test_comparison_must_not_start_a_new_order) ... ok
+test_course_change_only_after_opt_in (__main__.HostedAlternatives.test_course_change_only_after_opt_in) ... ok
+test_distinct_related_offers_with_affordable_total (__main__.HostedAlternatives.test_distinct_related_offers_with_affordable_total) ... ok
+test_fastest_means_a_displayed_dish (__main__.HostedAlternatives.test_fastest_means_a_displayed_dish) ... ok
+test_in_stock_dishes_still_go_to_preview (__main__.HostedAlternatives.test_in_stock_dishes_still_go_to_preview) ... ok
+test_missing_venue_cards_match_the_suggested_menu (__main__.HostedAlternatives.test_missing_venue_cards_match_the_suggested_menu) ... ok
+test_modified_selection_does_not_buy_an_unrelated_dish (__main__.HostedAlternatives.test_modified_selection_does_not_buy_an_unrelated_dish) ... ok
+test_quantity_retry_is_bound_to_offer_and_budget (__main__.HostedAlternatives.test_quantity_retry_is_bound_to_offer_and_budget) ... ok
+test_shortfall_without_raising_the_cap (__main__.HostedAlternatives.test_shortfall_without_raising_the_cap) ... ok
 
 ----------------------------------------------------------------------
-Ran 24 tests in 330.071s
+Ran 36 tests in 266.599s
 
 OK
